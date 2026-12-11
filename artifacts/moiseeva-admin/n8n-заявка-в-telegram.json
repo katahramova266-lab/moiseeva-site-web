@@ -1,0 +1,59 @@
+{
+  "name": "MOISEEVA — заявка с сайта в Telegram",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "moiseeva-lead",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000001",
+      "name": "Заявка с сайта",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300],
+      "webhookId": "moiseeva-lead"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Приводим заявку к одной строке\nconst d = $json.body || $json;\nconst name = d.name || 'Без имени';\nconst contact = d.contact || '—';\nconst service = d.service || 'Услуга не указана';\nconst task = d.note || d.task || '';\nconst text = 'Новая заявка · MOISEEVA\\n\\n' +\n  'Имя: ' + name + '\\n' +\n  'Связь: ' + contact + '\\n' +\n  'Услуга: ' + service +\n  (task ? '\\n\\n' + task : '');\nconst chatId = 'ВСТАВЬТЕ_CHAT_ID';\nreturn [{ json: { text, chatId, name, contact, service } }];"
+      },
+      "id": "a1b2c3d4-0002-4000-8000-000000000002",
+      "name": "Текст сообщения",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chatId }}",
+        "text": "={{ $json.text }}",
+        "additionalFields": {}
+      },
+      "id": "a1b2c3d4-0003-4000-8000-000000000003",
+      "name": "Сообщение в Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [660, 300],
+      "credentials": {
+        "telegramApi": {
+          "id": "moiseeva-telegram",
+          "name": "Telegram bot MOISEEVA"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Заявка с сайта": {
+      "main": [[{ "node": "Текст сообщения", "type": "main", "index": 0 }]]
+    },
+    "Текст сообщения": {
+      "main": [[{ "node": "Сообщение в Telegram", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "pinData": {},
+  "meta": { "templateCredsSetupCompleted": false }
+}

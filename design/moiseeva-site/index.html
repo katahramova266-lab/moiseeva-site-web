@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Екатерина Моисеева — CRM, сайты, чат-боты и аудит для бизнеса</title>
+<style data-tweaks>
+:root{--accent:#780D2B;--radius:32px;--title:88px}
+</style>
+<script type="application/json" data-tweaks>
+[{"name":"--accent","label":"Главный цвет","type":"color","value":"#780D2B"},
+ {"name":"--radius","label":"Скругление карточек","type":"range","min":12,"max":44,"step":2,"unit":"px","value":"32px"},
+ {"name":"--title","label":"Размер имени","type":"range","min":64,"max":112,"step":4,"unit":"px","value":"88px"}]
+</script>
+<style>
+:root{
+  --bg:#F4EDEB; --card:#FBF8F7; --line:rgba(57,10,23,.09);
+  --ink:#1B1215; --ink2:#5E5358; --soft:#B88C97;
+  --wine:#390A17; --deep:#0A0A0C; --gold:#B69A68; --goldbg:#F1E6D6; --silver:#C4C7CC;
+  --sans:"Manrope",Arial,sans-serif;
+  --h2:clamp(32px,3.8vw,58px);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --r:var(--radius); --r2:calc(var(--radius) * .62);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--sans);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.shell{max-width:1440px;margin:0 auto;padding:16px clamp(12px,2vw,24px) 0}
+.block{background:var(--card);border-radius:var(--r);margin-top:16px;position:relative;overflow:hidden}
+.in{padding:clamp(44px,6vw,96px) clamp(20px,5vw,80px)}
+h2{font-size:var(--h2);font-weight:600;line-height:1.05;letter-spacing:-.025em}
+h2 .soft{color:var(--soft)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:#EFE6E4;
+  font-size:14px;font-weight:600;color:var(--ink2)}
+.center{text-align:center}
+.btn{display:inline-flex;align-items:center;gap:14px;min-height:56px;padding:6px 6px 6px 26px;border-radius:999px;
+  background:var(--accent);color:#fff;font-weight:600;font-size:16px;transition:transform .3s var(--ease),box-shadow .3s}
+.btn i{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;
+  font-size:18px;color:#780D2B;transition:transform .3s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -14px var(--accent)}
+.btn:hover i{transform:rotate(-45deg)}
+.btn.light{background:#fff;color:var(--ink)}
+.btn.light i{background:var(--accent);color:#fff}
+.btn.light:hover{box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
+.arrow{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--ink);flex:0 0 auto;
+  font-size:18px;transition:.3s var(--ease)}
+
+/* nav */
+.nav{position:sticky;top:12px;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:8px 8px 8px 22px;border-radius:999px;background:rgba(251,248,247,.82);backdrop-filter:blur(18px);
+  box-shadow:0 8px 30px -18px rgba(57,10,23,.35);max-width:1100px;margin:0 auto -84px}
+.logo{font-weight:700;font-size:18px;letter-spacing:.04em}
+.logo b{color:var(--accent)}
+.menu{display:flex;gap:4px}
+.menu a{padding:10px 16px;border-radius:999px;font-size:16px;font-weight:500;color:var(--ink2);transition:.25s}
+.menu a:hover{background:#EFE6E4;color:var(--ink)}
+.nav .btn{min-height:44px;padding:4px 4px 4px 18px;font-size:14px}
+.nav .btn i{width:36px;height:36px;font-size:15px}
+@media(max-width:900px){.menu{display:none}.nav{margin-bottom:-74px}}
+
+/* hero */
+.hero{margin-top:0;background:radial-gradient(90% 120% at 78% 30%,#7a1630 0%,#5a0c20 40%,#2c0711 100%);color:#fff;min-height:min(860px,100svh)}
+.hero-photo{position:absolute;right:0;top:0;bottom:0;width:58%;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%);mask-image:linear-gradient(90deg,transparent 0%,#000 30%)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:60% 20%}
+.hero-in{position:relative;z-index:2;padding:clamp(130px,13vw,190px) clamp(20px,5vw,80px) clamp(36px,4vw,56px);
+  display:flex;flex-direction:column;min-height:inherit}
+.hero .chip{background:rgba(255,255,255,.12);color:#F6E6E9;backdrop-filter:blur(10px)}
+.hero h1{margin-top:22px;font-size:clamp(46px,6.2vw,var(--title));font-weight:600;line-height:.98;letter-spacing:-.035em;max-width:10ch}
+.hero h1 span{color:#E7AEBB;font-weight:400;display:block;font-size:.62em;letter-spacing:-.02em;margin-top:.12em;line-height:1.05}
+.hero p.lead{margin-top:22px;font-size:clamp(17px,1.4vw,20px);line-height:1.5;max-width:30ch;color:#F2DDE1}
+.hero .btn{margin-top:32px;align-self:flex-start}
+.stats{display:flex;gap:clamp(24px,4vw,56px);margin-top:auto;padding-top:48px}
+.stats div b{display:block;font-size:clamp(36px,3.8vw,54px);font-weight:600;line-height:1;letter-spacing:-.03em;color:#fff}
+.stats div b sup{font-size:.5em;color:#E7AEBB;vertical-align:.7em}
+.stats div span{font-size:14px;color:#E8CDD3;line-height:1.35;display:block;margin-top:8px;max-width:14ch}
+.creds{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.cred{display:inline-flex;align-items:center;gap:11px;padding:6px 18px 6px 6px;border-radius:999px;
+  background:rgba(23,4,11,.34);border:1px solid rgba(255,255,255,.2);color:#FAEDF0;font-size:14px;
+  font-weight:600;line-height:1.2;white-space:nowrap}
+.cred i{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--accent);display:grid;place-items:center;
+  font-style:normal;font-size:12px;font-weight:700;flex:none;letter-spacing:-.02em}
+@media(max-width:900px){
+  .hero{min-height:0}
+  .hero-photo{position:relative;width:100%;height:min(112vw,560px);-webkit-mask-image:linear-gradient(0deg,transparent 0%,#000 30%);mask-image:linear-gradient(0deg,transparent 0%,#000 30%)}
+  .hero-in{padding-top:0;margin-top:-90px}
+  .creds{margin-top:20px;gap:8px}
+  .cred{font-size:13px;white-space:normal;padding:5px 16px 5px 5px}
+  .cred i{width:26px;height:26px;font-size:12px}
+  .stats{padding-top:36px;gap:20px}
+}
+/* fan of service cards */
+.fan{position:relative;height:clamp(400px,36vw,500px);margin-top:12px}
+.fcard{position:absolute;bottom:-40px;width:clamp(260px,24vw,350px);aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:#F3EAE8;
+  border:0;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit;
+  box-shadow:0 30px 60px -30px rgba(57,10,23,.45);transition:transform .3s ease,box-shadow .3s ease}
+.fcard img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.fcard .fl{position:absolute;left:14px;top:14px;right:70px;padding:10px 16px;border-radius:18px;background:rgba(255,255,255,.9);
+  display:flex;flex-direction:column;line-height:1.25}
+.fcard .fl b{font-size:16px;font-weight:600}
+.fcard .fl small{font-size:14px;color:var(--accent);font-weight:600;margin-top:2px}
+.fcard .arrow{position:absolute;right:14px;top:14px;background:var(--accent);color:#fff;transition:transform .3s var(--ease),background .2s}
+.c1{left:3%;transform:rotate(-14deg) translateY(40px);z-index:1}
+.c2{left:26%;transform:rotate(-5deg) translateY(-10px);z-index:3}
+.c3{left:49%;transform:rotate(5deg) translateY(-6px);z-index:2}
+.c4{left:72%;transform:rotate(13deg) translateY(44px);z-index:3}
+.c4 .fl{left:58px}
+.fcard:hover{transform:rotate(0) translateY(-24px);z-index:5;box-shadow:0 40px 70px -32px rgba(57,10,23,.55)}
+.fcard:hover img{transform:scale(1.04)}
+.fcard:hover .arrow{transform:rotate(45deg)}
+.fcard[aria-expanded="true"]{transform:rotate(0) translateY(-30px);z-index:6;outline:3px solid var(--accent);outline-offset:4px}
+.fcard[aria-expanded="true"] .arrow{background:var(--ink);transform:rotate(90deg)}
+/* detail panel */
+.svc-drawer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.svc-drawer.open{grid-template-rows:1fr}
+.svc-drawer > div{overflow:hidden}
+.svc-detail{display:none;margin:28px clamp(20px,5vw,80px) 0;padding:clamp(20px,2.4vw,32px);border-radius:var(--r2);background:#fff;border:1px solid var(--line);
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,3vw,48px);align-items:center}
+.svc-detail.on{display:grid}
+.svc-detail .sd-img{border-radius:calc(var(--r2) - 6px);overflow:hidden;background:#F3EAE8;aspect-ratio:4/3}
+.svc-detail .sd-img img{width:100%;height:100%;object-fit:cover}
+.sd-eyebrow{font-size:14px;font-weight:600;color:var(--accent)}
+.svc-detail h3{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin-top:8px}
+.svc-detail p.sd-lead{font-size:17px;line-height:1.5;color:var(--ink2);margin-top:12px}
+.sd-list{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.sd-list li{position:relative;padding-left:28px;font-size:16px;color:var(--ink);line-height:1.4}
+.sd-list li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:8px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+.sd-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.sd-price{font-size:24px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.sd-price small{display:block;font-size:14px;font-weight:500;color:var(--ink2);letter-spacing:0;margin-top:2px}
+.sd-more{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:600;color:var(--accent)}
+.sd-more:hover{gap:12px}
+@media(max-width:900px){
+  .fan{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+  .fcard{position:relative;left:auto;bottom:auto;width:auto;transform:none!important;aspect-ratio:3/4}
+  .c4 .fl{left:14px}
+  .fcard .fl{left:10px;top:10px;right:10px;padding:8px 12px;border-radius:14px}
+  .fcard .fl b{font-size:14px;line-height:1.2}
+  .fcard .fl small{font-size:14px}
+  .fcard .arrow{display:none}
+  .svc-detail{grid-template-columns:1fr;margin:20px 16px 0}
+}
+.fan-hint{text-align:center;font-size:14px;color:var(--ink2);padding:72px 20px 34px}
+@media(max-width:900px){
+  .fan{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+  .fcard{position:relative;left:auto;bottom:auto;width:auto;transform:none!important;aspect-ratio:3/4}
+  .c4 .fl{left:14px}
+  .fcard .fl{left:10px;top:10px;right:10px;padding:8px 12px;border-radius:14px}
+  .fcard .fl b{font-size:14px;line-height:1.2}
+  .fcard .fl small{font-size:14px}
+  .fcard .arrow{display:none}
+}
+
+/* technology */
+.tech{background:radial-gradient(60% 60% at 50% 58%,#F6E3E4 0%,var(--card) 70%)}
+.rings{position:absolute;left:50%;top:60%;pointer-events:none}
+.rings i{position:absolute;left:0;top:0;border-radius:50%;border:1px solid var(--line);transform:translate(-50%,-50%)}
+.rings i:nth-child(1){width:560px;height:560px}.rings i:nth-child(2){width:860px;height:860px}.rings i:nth-child(3){width:1180px;height:1180px}
+.tech-stage{position:relative;height:clamp(520px,46vw,640px);margin-top:12px}
+.core{position:absolute;left:50%;top:50%;width:min(62%,740px);transform:translate(-50%,-48%);
+  -webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent 100%);mask-image:radial-gradient(closest-side,#000 72%,transparent 100%)}
+.pt{position:absolute;width:min(270px,24%)}
+.pt b{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:600}
+.pt b::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 6px rgba(120,13,43,.12)}
+.pt p{font-size:16px;line-height:1.45;color:var(--ink2);margin-top:8px;padding-left:20px}
+.p1{left:0;top:8%}.p2{right:0;top:-6%}.p3{left:4%;bottom:6%}.p4{right:2%;bottom:14%}
+@media(max-width:900px){
+  .rings{display:none}
+  .tech-stage{height:auto;display:grid;gap:22px}
+  .core{position:relative;left:auto;top:auto;transform:none;width:100%}
+  .pt{position:relative;inset:auto;width:auto}
+}
+/* ── ABOUT ── */
+.about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.edu-list{display:flex;flex-direction:column}
+.edu-item{display:grid;grid-template-columns:40px 1fr;gap:16px;padding:26px 0;border-top:1px solid var(--line)}
+.edu-item:last-child{border-bottom:1px solid var(--line)}
+.edu-num{font-size:14px;font-weight:600;color:var(--accent);padding-top:3px}
+.edu-item h4{font-size:20px;font-weight:600;color:var(--ink);margin:0 0 6px}
+.edu-item p{font-size:16px;color:var(--ink2);margin:0;line-height:1.5}
+.edu-item.on h4{color:var(--accent)}
+.lang-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.lang-tag{background:#fff;border:1px solid var(--line);border-radius:100px;padding:8px 16px;font-size:14px;color:var(--ink2);font-weight:500}
+.sub{margin-top:32px;font-size:14px;font-weight:600;color:var(--ink2)}
+/* ── CLIENTS ── */
+.cl-sec{background:radial-gradient(100% 130% at 82% 0%,#751430 0%,#4C0C1D 48%,#280610 100%);color:#fff}
+.cl-sec .chip{background:rgba(255,255,255,.13);color:#F6E6E9}
+.cl-sec h2{color:#fff}
+.cl-sec h2 .soft{color:#E9A9B8}
+.cl-sec .note{color:#EFD5DA}
+.cl-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,1.5vw,20px);margin-top:clamp(36px,4vw,52px)}
+.cl{display:flex;flex-direction:column}
+.cl-img{aspect-ratio:4/5;border-radius:var(--r2);overflow:hidden;background:#F3EAE8}
+.cl-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.cl:hover .cl-img img{transform:scale(1.06)}
+.cl-body{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.2)}
+.cl h4{font-size:15px;font-weight:600;color:#fff;margin:0;line-height:1.25}
+.cl-num{font-size:12px;font-weight:600;color:#E9A9B8;letter-spacing:.08em;flex:0 0 auto}
+/* ── PRICES ── */
+.price-tbl{width:100%;border-collapse:collapse;margin-top:40px}
+.price-tbl th{text-align:left;font-size:14px;font-weight:600;color:var(--ink2);padding:0 24px 16px 0;border-bottom:1px solid var(--line)}
+.price-tbl td{padding:24px 24px 24px 0;border-bottom:1px solid var(--line);font-size:18px;vertical-align:top;line-height:1.4}
+.price-tbl tr:last-child td{border-bottom:none}
+.price-tbl th:last-child,.price-tbl td:last-child{text-align:right;padding-right:0}
+.svc-name{font-weight:600;color:var(--ink)}
+.svc-desc{color:var(--ink2)}
+.svc-price{font-weight:600;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{margin-top:24px;font-size:14px;color:var(--ink2)}
+/* ── CONTACT ── */
+.contact{background:radial-gradient(120% 120% at 12% 0%,#7A1630 0%,#4E0C1D 45%,#2A0711 100%);color:#fff}
+.contact .in{position:relative;z-index:2}
+.contact-rings{position:absolute;left:-8%;bottom:-40%;width:70%;aspect-ratio:1;pointer-events:none;opacity:.5}
+.contact-rings i{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,255,255,.13)}
+.contact-rings i:nth-child(2){inset:12%}
+.contact-rings i:nth-child(3){inset:26%}
+.contact .chip{background:rgba(255,255,255,.12);color:#F6E6E9}
+.contact h2{color:#fff;margin-top:18px}
+.contact h2 .soft{color:#E7AEBB}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center;margin-top:36px}
+.contact-lead{font-size:18px;line-height:1.55;color:#F2DDE1;max-width:38ch;margin-top:20px}
+.contact-steps{list-style:none;display:flex;margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.18)}
+.contact-steps li{flex:1;display:flex;flex-direction:column;gap:6px}
+.contact-steps b{font-size:14px;font-weight:600;color:#E7AEBB}
+.contact-steps span{font-size:16px;font-weight:500;color:#fff;line-height:1.3}
+.contact-form{background:#fff;border-radius:var(--r);padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:12px;color:var(--ink);
+  box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.contact-form h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.contact-form p.f-note{font-size:14px;color:var(--ink2);margin-bottom:8px;line-height:1.4}
+.contact-form input,.contact-form textarea{background:#F7F1F0;border:1px solid transparent;border-radius:14px;padding:15px 18px;font-family:var(--sans);font-size:16px;color:var(--ink);outline:none;transition:border-color .2s,background .2s}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:#8E8287}
+.contact-form input:focus,.contact-form textarea:focus{border-color:rgba(120,13,43,.4);background:#fff}
+.contact-form textarea{min-height:112px;resize:vertical}
+.f-consent{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.4;color:var(--ink2);cursor:pointer;padding:2px 2px 0}
+.f-consent input{appearance:none;-webkit-appearance:none;width:18px;height:18px;flex:none;margin-top:1px;border-radius:5px;
+  border:1.5px solid rgba(120,13,43,.35);background:#F7F1F0;padding:0;transition:background .15s,border-color .15s}
+.f-consent input:checked{background:var(--accent);border-color:var(--accent);
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.2 4.6 8.8 10 3.4' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-size:12px;background-position:center;background-repeat:no-repeat}
+.f-consent input:focus-visible{outline:2px solid rgba(120,13,43,.4);outline-offset:2px}
+.f-consent a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.f-consent.bad{color:#A3142F}
+.f-consent.bad input{border-color:#A3142F}
+.contact-form button{border:0;cursor:pointer;margin-top:8px;justify-content:space-between;width:100%}
+/* ── FOOTER ── */
+.site-footer{background:var(--wine);color:#E8CDD3;border-radius:var(--r);margin:16px 0 16px}
+.site-footer .in{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:36px;padding-bottom:36px}
+.site-footer .logo{color:#fff}
+.site-footer .logo b{color:var(--gold)}
+.site-footer p{font-size:14px}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;margin-left:auto}
+.foot-links a{color:rgba(232,205,211,.72);text-decoration:none;transition:color .2s}
+.foot-links a:hover{color:#E9A9B8}
+.admin-key{color:rgba(232,205,211,.28);text-decoration:none;font-size:18px;line-height:1;padding:0 4px;margin-left:auto;transition:color .2s}
+.admin-key:hover{color:#E9A9B8}
+@media(max-width:900px){.about-wrap,.contact-wrap,.contact-grid{grid-template-columns:1fr;gap:40px}.cl-grid{grid-template-columns:repeat(2,1fr);gap:12px;margin-top:32px}.cl-img{border-radius:18px}
+.cl:last-child{grid-column:span 2}.cl:last-child .cl-img{aspect-ratio:16/10}
+.cl-body{margin-top:10px;padding-top:10px;gap:8px}.cl h4{font-size:14px}.cl-num{font-size:12px}.price-tbl th:nth-child(2),.price-tbl td:nth-child(2){display:none}.contact-steps{flex-wrap:wrap;gap:16px}.contact-steps li{flex:1 1 100%;flex-direction:row;align-items:baseline;gap:12px}.contact-steps span{font-size:16px}.site-footer .in{flex-direction:column;align-items:flex-start;gap:8px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="nav" id="nav">
+  <a class="logo" href="#top">MOISEEVA<b>.</b></a>
+  <nav class="menu">
+    <a href="#tasks">Услуги</a><a href="#about">Обо мне</a><a href="#clients">Клиенты</a><a href="#prices">Цены</a>
+  </nav>
+  <a class="btn" href="#contact">Обсудить <i>↗</i></a>
+</header>
+
+<section class="block hero" id="top">
+  <div class="hero-photo"><img src="img/portrait-burgundy.png" alt="Екатерина Денисовна Моисеева"></div>
+  <div class="hero-in">
+    <span class="chip" style="align-self:flex-start">Intelligence &amp; Automation</span>
+    <h1>Моисеева <span>Екатерина Денисовна</span></h1>
+    <p class="lead">Настраиваю CRM, делаю сайты и чат-боты, чтобы заявки не терялись, а команда не делала вручную то, что может делать система</p>
+    <a class="btn light" href="#contact">Записаться на аудит <i>↗</i></a>
+    <div class="creds">
+      <span class="cred"><i>AI</i>Разработчик искусственного интеллекта</span>
+      <span class="cred"><i>✓</i>amoCRM, Битрикс24 под ключ</span>
+    </div>
+    <div class="stats">
+      <div><b>2018</b><span>год прихода в IT</span></div>
+      <div><b>8</b><span>сервисов в работе</span></div>
+      <div><b>3</b><span>ступени образования</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="tasks">
+  <div class="in center" style="padding-bottom:0">
+    <span class="chip">Услуги</span>
+    <h2 style="margin-top:18px">С какими задачами<br>ко мне <span class="soft">обращаются</span></h2>
+  </div>
+  <div class="fan">
+    <button class="fcard c1" type="button" data-svc="site" aria-expanded="false"><img src="img/site.png" alt=""><span class="fl"><b>Сайт или магазин</b><small>от 30 000 ₽</small></span><span class="arrow">↗</span></button>
+    <button class="fcard c2" type="button" data-svc="crm" aria-expanded="false"><img src="img/crm.png" alt=""><span class="fl"><b>Внедрение CRM</b><small>от 20 000 ₽</small></span><span class="arrow">↗</span></button>
+    <button class="fcard c3" type="button" data-svc="bot" aria-expanded="false"><img src="img/bot.png" alt=""><span class="fl"><b>Чат-боты и Telegram</b><small>от 10 000 ₽</small></span><span class="arrow">↗</span></button>
+    <button class="fcard c4" type="button" data-svc="audit" aria-expanded="false"><img src="img/audit.png" alt=""><span class="fl"><b>Технический аудит</b><small>25 000 ₽</small></span><span class="arrow">↗</span></button>
+  </div>
+  <p class="fan-hint">Нажмите на карточку — покажу, что входит в услугу</p>
+  <div class="svc-drawer" id="svcDrawer">
+    <div>
+      <div class="svc-detail" data-detail="site">
+        <div class="sd-img"><img src="img/site.png" alt="" loading="lazy"></div>
+        <div>
+          <p class="sd-eyebrow">Услуга 01 · Сайты</p>
+          <h3>Сайт или магазин</h3>
+          <p class="sd-lead">На Tilda, если нужно быстро запуститься, или в собственном коде, если нужна гибкость под нестандартную задачу.</p>
+          <ul class="sd-list">
+            <li>Лендинг, корпоративный сайт или интернет-магазин</li>
+            <li>Каталог, оплата, доставка и аналитика</li>
+            <li>Заявки сразу уходят в CRM, а не в почту</li>
+          </ul>
+          <div class="sd-foot">
+            <p class="sd-price">от 30 000 ₽<small>Итог зависит от объёма работ</small></p>
+            <a class="sd-more" href="#contact">Обсудить задачу →</a>
+          </div>
+        </div>
+      </div>
+      <div class="svc-detail" data-detail="crm">
+        <div class="sd-img"><img src="img/crm.png" alt="" loading="lazy"></div>
+        <div>
+          <p class="sd-eyebrow">Услуга 02 · CRM</p>
+          <h3>Внедрение CRM</h3>
+          <p class="sd-lead">amoCRM или Битрикс24 с нуля и под ключ: заявка не теряется, у неё есть ответственный и срок.</p>
+          <ul class="sd-list">
+            <li>Воронка, этапы и распределение заявок</li>
+            <li>Задачи и контроль исполнения</li>
+            <li>Связка с сайтом, 1С и мессенджерами</li>
+          </ul>
+          <div class="sd-foot">
+            <p class="sd-price">от 20 000 ₽<small>Итог зависит от объёма работ</small></p>
+            <a class="sd-more" href="#contact">Обсудить задачу →</a>
+          </div>
+        </div>
+      </div>
+      <div class="svc-detail" data-detail="bot">
+        <div class="sd-img"><img src="img/bot.png" alt="" loading="lazy"></div>
+        <div>
+          <p class="sd-eyebrow">Услуга 03 · Боты</p>
+          <h3>Чат-боты и Telegram</h3>
+          <p class="sd-lead">Боты на BotHelp и SaleBot, а когда нужно больше возможностей — мини-приложения в Telegram.</p>
+          <ul class="sd-list">
+            <li>Запись, ответы на частые вопросы, меню и кнопки</li>
+            <li>Работа круглые сутки без администратора</li>
+            <li>Заявки из бота сразу попадают в CRM</li>
+          </ul>
+          <div class="sd-foot">
+            <p class="sd-price">от 10 000 ₽<small>Итог зависит от сложности</small></p>
+            <a class="sd-more" href="#contact">Обсудить задачу →</a>
+          </div>
+        </div>
+      </div>
+      <div class="svc-detail" data-detail="audit">
+        <div class="sd-img"><img src="img/audit.png" alt="" loading="lazy"></div>
+        <div>
+          <p class="sd-eyebrow">Услуга 04 · Аудит</p>
+          <h3>Технический аудит</h3>
+          <p class="sd-lead">Разбираю все системы, с которыми вы работаете, и показываю, где теряются заявки и время.</p>
+          <ul class="sd-list">
+            <li>Разбор текущих систем</li>
+            <li>Что автоматизировать, а что не стоит</li>
+            <li>Что можно ускорить и как улучшить работу</li>
+          </ul>
+          <div class="sd-foot">
+            <p class="sd-price">25 000 ₽<small>Фиксированная стоимость</small></p>
+            <a class="sd-more" href="#contact">Обсудить задачу →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="fan-hint">Нажмите на карточку — покажу, что входит в услугу</p>
+</section>
+
+<section class="block tech" id="tech">
+  <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="in">
+    <span class="chip">Как я работаю</span>
+    <h2 style="margin-top:18px;max-width:13ch">Автоматизация <span class="soft">для любого</span> бизнес-процесса</h2>
+    <div class="tech-stage">
+      <img class="core" src="img/core.png" alt="Стеклянный куб с бордовым ядром — символ связанной системы">
+      <div class="pt p1"><b>Внедрение CRM</b><p>amoCRM и Битрикс24 с нуля: воронка, ответственные, задачи и контроль</p></div>
+      <div class="pt p2"><b>Связки сервисов</b><p>n8n и Albato передают данные между сайтом, CRM, 1С и мессенджерами</p></div>
+      <div class="pt p3"><b>Сайты</b><p>На Tilda, если нужно быстро, или в собственном коде, если нужна гибкость</p></div>
+      <div class="pt p4"><b>Чат-боты</b><p>BotHelp, SaleBot и мини-приложения в Telegram для записи и ответов</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="block" id="about">
+  <div class="in">
+    <span class="chip">Обо мне</span>
+    <h2 style="margin-top:18px">Три ступени <span class="soft">образования</span></h2>
+    <div class="about-wrap" style="margin-top:40px">
+      <div class="edu-list">
+        <div class="edu-item">
+          <span class="edu-num">01</span>
+          <div>
+            <h4>Техник по защите информации</h4>
+            <p>СПО · Безопасность данных и систем</p>
+          </div>
+        </div>
+        <div class="edu-item">
+          <span class="edu-num">02</span>
+          <div>
+            <h4>Разработчик искусственного интеллекта</h4>
+            <p>Бакалавриат · Программирование и прикладной ИИ</p>
+          </div>
+        </div>
+        <div class="edu-item on">
+          <span class="edu-num">03</span>
+          <div>
+            <h4>Менеджмент</h4>
+            <p>Магистратура · завершаю<br>Управление бизнесом и людьми, бизнес-процессы, системная аналитика</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:16px;color:var(--ink2);line-height:1.7">В IT с 2018 года. Соединяю инженерное образование, разработку искусственного интеллекта и управление бизнесом. Смотрю на задачу и как инженер, и как управленец.</p>
+        <p class="sub">Платформы и инструменты</p>
+        <div class="lang-row">
+          <span class="lang-tag">Tilda</span><span class="lang-tag">n8n</span><span class="lang-tag">Albato</span><span class="lang-tag">amoCRM</span><span class="lang-tag">Битрикс24</span><span class="lang-tag">1С</span><span class="lang-tag">BotHelp</span><span class="lang-tag">SaleBot</span>
+        </div>
+        <p class="sub">Языки программирования</p>
+        <div class="lang-row">
+          <span class="lang-tag">JavaScript</span><span class="lang-tag">Python</span><span class="lang-tag">C++</span><span class="lang-tag">C#</span><span class="lang-tag">HTML / CSS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section class="block cl-sec" id="clients">
+  <div class="in">
+    <span class="chip">Клиенты</span>
+    <h2 style="margin-top:18px">Ниши, с которыми <span class="soft">работаю</span></h2>
+    <div class="cl-grid">
+      <article class="cl">
+        <div class="cl-img"><img src="img/n-shop.png" alt="Стеклянная витрина магазина"></div>
+        <div class="cl-body"><h4>Магазины</h4><span class="cl-num">01</span></div>
+      </article>
+      <article class="cl">
+        <div class="cl-img"><img src="img/n-beauty.png" alt="Стеклянное зеркало салона красоты"></div>
+        <div class="cl-body"><h4>Салоны красоты</h4><span class="cl-num">02</span></div>
+      </article>
+      <article class="cl">
+        <div class="cl-img"><img src="img/n-expert.png" alt="Стеклянный ноутбук частного специалиста"></div>
+        <div class="cl-body"><h4>Частные специалисты</h4><span class="cl-num">03</span></div>
+      </article>
+      <article class="cl">
+        <div class="cl-img"><img src="img/n-school.png" alt="Стеклянный микрофон студии"></div>
+        <div class="cl-body"><h4>Студии и школы</h4><span class="cl-num">04</span></div>
+      </article>
+      <article class="cl">
+        <div class="cl-img"><img src="img/n-edu.png" alt="Стеклянная книга частного образования"></div>
+        <div class="cl-body"><h4>Частное образование</h4><span class="cl-num">05</span></div>
+      </article>
+    </div>
+    <p class="note" style="max-width:640px">Сама работала педагогом — поэтому знаю образовательные проекты изнутри</p>
+  </div>
+</section>
+
+<!-- PRICES -->
+<section class="block" id="prices">
+  <div class="in">
+    <span class="chip">Цены</span>
+    <h2 style="margin-top:18px">Стоимость <span class="soft">услуг</span></h2>
+    <table class="price-tbl">
+      <thead>
+        <tr>
+          <th style="width:28%">Услуга</th>
+          <th style="width:50%">Формат</th>
+          <th style="width:22%">Цена</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="svc-name">Внедрение CRM</td>
+          <td class="svc-desc">amoCRM, Битрикс24 — с нуля, под ключ</td>
+          <td class="svc-price">от 20 000 ₽</td>
+        </tr>
+        <tr>
+          <td class="svc-name">Сайт или магазин</td>
+          <td class="svc-desc">Tilda или самописный — под задачу и бюджет</td>
+          <td class="svc-price">от 30 000 ₽</td>
+        </tr>
+        <tr>
+          <td class="svc-name">Чат-бот, мини-приложение</td>
+          <td class="svc-desc">BotHelp, SaleBot, Telegram Mini Apps</td>
+          <td class="svc-price">от 10 000 ₽</td>
+        </tr>
+        <tr>
+          <td class="svc-name">Технический аудит</td>
+          <td class="svc-desc">Все текущие системы и план улучшений</td>
+          <td class="svc-price">25 000 ₽</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="margin-top:20px;font-size:14px;color:var(--soft)">Итоговая стоимость зависит от объёма и сложности работ. Цена аудита фиксированная.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="block contact" id="contact">
+  <div class="contact-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="in">
+    <div class="contact-grid">
+      <div>
+        <span class="chip">Контакты</span>
+        <h2>Обсудим <span class="soft">вашу задачу</span></h2>
+        <p class="contact-lead">Расскажите, как сейчас устроены заявки и что хочется перестать делать вручную. Предложу, с чего начать и сколько это займёт.</p>
+        <ol class="contact-steps">
+          <li><b>01</b><span>Заявка</span></li>
+          <li><b>02</b><span>Разбор задачи</span></li>
+          <li><b>03</b><span>План и стоимость</span></li>
+        </ol>
+      </div>
+      <form class="contact-form" onsubmit="return false">
+        <h3>Оставьте заявку</h3>
+        <p class="f-note">Отвечу и задам пару вопросов, чтобы понять объём</p>
+        <input type="text" name="name" placeholder="Ваше имя" aria-label="Ваше имя">
+        <input type="text" name="contact" placeholder="Телефон или Telegram" aria-label="Телефон или Telegram">
+        <textarea name="task" placeholder="Расскажите о задаче" aria-label="Расскажите о задаче"></textarea>
+        <label class="f-consent"><input type="checkbox" name="consent"><span>Согласен(на) на обработку персональных данных в соответствии с <a href="legal/privacy.html" target="_blank">Политикой</a> и <a href="legal/consent.html" target="_blank">Согласием</a></span></label>
+        <label class="f-consent"><input type="checkbox" name="subscribe"><span>Хочу получать полезные материалы и предложения — по желанию</span></label>
+        <button type="submit" class="btn">Отправить <i>↗</i></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="in">
+    <a class="logo" href="#top">MOISEEVA<b>.</b></a>
+    <p>Intelligence &amp; Automation · 2026</p>
+    <nav class="foot-links">
+      <a href="legal/privacy.html">Политика конфиденциальности</a>
+      <a href="legal/consent.html">Согласие на обработку данных</a>
+      <a href="legal/terms.html">Пользовательское соглашение</a>
+      <a href="legal/refund.html">Оплата и возврат</a>
+    </nav>
+    <a class="admin-key" href="admin/index.html" title="Админка" aria-label="Админка">·</a>
+  </div>
+</footer>
+
+</div>
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>40)});
+
+const drawer=document.getElementById('svcDrawer');
+const cards=document.querySelectorAll('.fcard');
+const details=document.querySelectorAll('.svc-detail');
+let current=null;
+
+cards.forEach(card=>{
+  card.addEventListener('click',()=>{
+    const key=card.dataset.svc;
+    const isOpen=current===key;
+    cards.forEach(c=>c.setAttribute('aria-expanded', String(!isOpen&&c===card)));
+    details.forEach(d=>d.classList.toggle('on',!isOpen&&d.dataset.detail===key));
+    drawer.classList.toggle('open',!isOpen);
+    if(isOpen){current=null;return;}
+    if(current){current=key;return;}
+    current=key;
+    setTimeout(()=>{
+      const top=drawer.getBoundingClientRect().top+window.scrollY-120;
+      if(window.scrollY>top||drawer.getBoundingClientRect().top>window.innerHeight-160){
+        window.scrollTo({top,behavior:'smooth'});
+      }
+    },260);
+  });
+});
+</script>
+<script>
+(function(){
+  const KEY='moiseeva_crm_v1';
+  // Адрес вебхука n8n: заявка уходит POST-запросом и оттуда — в Telegram.
+  // Пока пусто, заявка сохраняется только в браузере (демо-режим).
+  const LEAD_WEBHOOK='';
+  const form=document.querySelector('.contact-form');
+  if(!form)return;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    const val=n=>{const el=form.querySelector('[name='+n+']');return el?(el.value||'').trim():'';};
+    const box=n=>form.querySelector('[name='+n+']');
+
+    // Согласие на обработку данных — обязательно
+    const cBox=box('consent');
+    const cWrap=cBox?cBox.closest('.f-consent'):null;
+    const cLabel=cWrap?cWrap.querySelector('span'):null;
+    if(cBox&&!cBox.checked){
+      cWrap.classList.add('bad');
+      const orig=cLabel?cLabel.innerHTML:null;
+      if(cLabel)cLabel.textContent='Отметьте согласие на обработку данных — без него отправить заявку нельзя';
+      cBox.focus();
+      setTimeout(()=>{
+        cWrap.classList.remove('bad');
+        if(cLabel&&orig!==null)cLabel.innerHTML=orig;
+      },4000);
+      return;
+    }
+    const sub=box('subscribe');
+    const lead={
+      id:'L'+Math.random().toString(36).slice(2,7).toUpperCase(),
+      name:val('name')||'Без имени',
+      contact:val('contact'),
+      service:'Другое',price:0,status:'new',src:'Сайт',
+      created:Date.now(),note:val('task'),
+      consentAt:Date.now(),subscribed:!!(sub&&sub.checked)
+    };
+    let list=[];
+    try{ const v=localStorage.getItem(KEY); list=v?JSON.parse(v):[]; }catch(err){}
+    if(!Array.isArray(list))list=[];
+    list.unshift(lead);
+    if(LEAD_WEBHOOK){
+      try{
+        fetch(LEAD_WEBHOOK,{method:'POST',mode:'no-cors',
+          headers:{'Content-Type':'application/json'},body:JSON.stringify(lead)}).catch(()=>{});
+      }catch(err){}
+    }
+    try{ localStorage.setItem(KEY,JSON.stringify(list)); }catch(err){}
+    try{ if(window.alow&&alow.storage) alow.storage.set(KEY,JSON.stringify(list)); }catch(err){}
+    form.querySelectorAll('input,textarea').forEach(i=>{i.value='';i.checked=false;});
+    const btn=form.querySelector('button');
+    if(btn){
+      const old=btn.innerHTML;
+      btn.innerHTML='Заявка отправлена ✓'; btn.disabled=true;
+      setTimeout(()=>{btn.innerHTML=old;btn.disabled=false;},3200);
+    }
+  });
+})();
+</script>
+</body>
+</html>

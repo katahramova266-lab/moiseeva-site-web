@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Заявки · MOISEEVA</title>
+<style>
+@font-face{font-family:'Manrope';src:local('Manrope');}
+:root{
+  --bg:#F4EDEB; --card:#FFFDFC; --line:rgba(57,10,23,.10); --line2:rgba(57,10,23,.06);
+  --ink:#1B1215; --ink2:#5E5358; --wine:#390A17; --accent:#780D2B; --accent2:#9B2144;
+  --gold:#B69A68; --pink:#E9A9B8; --side1:#3C0A19; --side2:#240610;
+  --r:16px; --r2:10px;
+  --font:'Manrope',-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono','Courier New',monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.4;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+
+/* ── SIDEBAR ── */
+.side{background:linear-gradient(175deg,var(--side1) 0%,var(--side2) 100%);color:#fff;display:flex;flex-direction:column;
+  padding:26px 20px 22px;position:sticky;top:0;height:100vh}
+.brand{font-size:18px;font-weight:700;letter-spacing:-.02em}
+.brand span{color:var(--pink)}
+.brand small{display:block;font-size:12px;font-weight:500;color:rgba(255,255,255,.5);letter-spacing:.04em;margin-top:4px}
+.nav{margin-top:34px;display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;background:none;border:0;
+  padding:11px 12px;border-radius:10px;color:rgba(255,255,255,.62);font-size:14px;font-weight:500;cursor:pointer;text-align:left}
+.nav button:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav button.on{background:rgba(255,255,255,.10);color:#fff}
+.nav b{font-family:var(--mono);font-size:12px;font-weight:500;background:var(--accent);color:#fff;border-radius:20px;
+  min-width:22px;height:20px;display:grid;place-items:center;padding:0 6px}
+.side-note{margin-top:auto;font-size:12px;line-height:1.5;color:rgba(255,255,255,.45);border-top:1px solid rgba(255,255,255,.12);padding-top:16px}
+.side-note b{color:var(--pink);font-weight:600;display:block;margin-bottom:4px;font-size:12px}
+.side-note button{margin-top:10px;background:none;border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.75);
+  border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer}
+.side-note button:hover{background:rgba(255,255,255,.08);color:#fff}
+
+/* ── HEAD ── */
+.main{min-width:0;display:flex;flex-direction:column}
+.head{display:flex;align-items:center;gap:16px;padding:22px 32px;border-bottom:1px solid var(--line);background:var(--card)}
+.head h1{font-size:34px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.head .date{font-size:12px;color:var(--ink2);font-family:var(--mono);margin-top:6px}
+.head .grow{margin-left:auto}
+.search{display:flex;align-items:center;gap:8px;background:#F7F0EE;border:1px solid var(--line);border-radius:10px;padding:0 12px;height:38px;width:230px}
+.search input{border:0;background:none;outline:none;width:100%;font-size:14px}
+.search input::placeholder{color:#9E8F94}
+.icon-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#FBF6F5;cursor:pointer;
+  display:grid;place-items:center;position:relative;font-size:18px;color:var(--wine)}
+.icon-btn:hover{background:#F5EAE8}
+.dot{position:absolute;top:-5px;right:-5px;background:var(--accent);color:#fff;border-radius:20px;font-family:var(--mono);
+  font-size:12px;min-width:18px;height:18px;display:grid;place-items:center;padding:0 5px;border:2px solid var(--card)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;border:0;border-radius:10px;
+  height:38px;padding:0 8px 0 16px;font-size:14px;font-weight:600;cursor:pointer}
+.btn:hover{background:#610A23}
+.btn i{width:24px;height:24px;border-radius:7px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-style:normal;font-size:13px}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--wine)}
+.btn.ghost:hover{background:#F7EFEE}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--wine);color:#F7DDE3;display:grid;place-items:center;
+  font-size:13px;font-weight:600;letter-spacing:.02em;flex:none}
+
+/* ── STATS ── */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);background:var(--card);
+  padding:0 32px}
+.stat{padding:18px 0 20px;border-right:1px solid var(--line2);padding-right:20px}
+.stat:last-child{border-right:0}
+.stat span{font-size:12px;color:var(--ink2);display:block}
+.stat b{display:block;font-size:26px;font-weight:600;letter-spacing:-.02em;margin-top:6px;font-variant-numeric:tabular-nums}
+.stat b em{font-style:normal;font-size:14px;color:var(--ink2);font-weight:500;margin-left:3px}
+
+/* ── BOARD ── */
+.board-wrap{padding:24px 32px 32px;flex:1;min-height:0;display:flex;flex-direction:column}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;flex:1;min-height:0}
+.col{display:flex;flex-direction:column;min-height:0}
+.col-h{display:flex;align-items:baseline;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.col-h h2{font-size:14px;font-weight:600;letter-spacing:.01em}
+.col-h b{font-family:var(--mono);font-size:12px;color:var(--ink2);font-weight:500}
+.col-h .bar{height:2px;flex:1;background:var(--line);align-self:center}
+.col-body{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:2px 2px 12px;min-height:80px;border-radius:12px}
+.col-body.over{background:rgba(120,13,43,.05);outline:1px dashed rgba(120,13,43,.28);outline-offset:2px}
+.lead{background:#fff;border:1px solid var(--line);border-radius:var(--r2);padding:12px 14px;cursor:grab;
+  transition:box-shadow .18s ease,border-color .18s ease}
+.lead:hover{border-color:rgba(120,13,43,.28);box-shadow:0 10px 24px -18px rgba(57,10,23,.6)}
+.lead.fresh{animation:pop .5s ease}
+@keyframes pop{0%{opacity:0;transform:translateY(-6px)}100%{opacity:1;transform:none}}
+.lead-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.lead h3{font-size:14px;font-weight:600;line-height:1.3}
+.lead .sum{font-family:var(--mono);font-size:12px;color:var(--wine);white-space:nowrap}
+.lead .sum.from{color:#786268;font-weight:400}
+.lead .svc{font-size:12px;color:var(--ink2);margin-top:5px}
+.lead-meta{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:12px;color:#7C6A70;font-family:var(--mono)}
+.lead-meta .src{color:var(--accent2)}
+.lead-meta .sep{width:3px;height:3px;border-radius:50%;background:#CFBFC3}
+.empty{border:1px dashed var(--line);border-radius:var(--r2);padding:18px;text-align:center;font-size:12px;color:#A3939A}
+
+/* ── DRAWER ── */
+.scrim{position:fixed;inset:0;background:rgba(27,18,21,.34);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--card);z-index:50;
+  transform:translateX(102%);transition:transform .3s cubic-bezier(.22,1,.36,1),visibility .3s;visibility:hidden;display:flex;flex-direction:column;
+  box-shadow:-30px 0 70px -40px rgba(27,18,21,.6)}
+.drawer.on{transform:none;visibility:visible}
+.dr-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:22px 22px 16px;border-bottom:1px solid var(--line)}
+.dr-head small{font-family:var(--mono);font-size:12px;color:var(--ink2);display:block;margin-bottom:6px}
+.dr-head h2{font-size:18px;font-weight:600;letter-spacing:-.01em}
+.dr-close{background:none;border:0;font-size:20px;line-height:1;color:var(--ink2);cursor:pointer;padding:4px}
+.dr-body{padding:18px 22px;overflow:auto;display:flex;flex-direction:column;gap:14px;flex:1}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12px;color:var(--ink2)}
+.field input,.field select,.field textarea{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 11px;
+  font-size:14px;outline:none;width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:rgba(120,13,43,.5);box-shadow:0 0 0 3px rgba(120,13,43,.08)}
+.field textarea{min-height:90px;resize:vertical;line-height:1.45}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fhint{font-size:12px;color:var(--ink2);line-height:1.45;margin-top:-4px}
+.dr-foot{display:flex;gap:10px;padding:16px 22px;border-top:1px solid var(--line)}
+.dr-foot .btn{flex:1;justify-content:center}
+.danger{background:none;border:1px solid var(--line);color:#8A2338;border-radius:10px;padding:0 14px;height:38px;cursor:pointer;font-size:14px}
+.danger:hover{background:#FBEDEF}
+
+/* ── TOAST ── */
+.toasts{position:fixed;top:18px;right:18px;display:flex;flex-direction:column;gap:10px;z-index:60;width:min(330px,calc(100vw - 36px))}
+.toast{background:var(--wine);color:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 24px 50px -24px rgba(0,0,0,.7);
+  animation:slidein .35s cubic-bezier(.22,1,.36,1);display:flex;gap:12px;align-items:flex-start}
+@keyframes slidein{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.toast b{display:block;font-size:14px;font-weight:600}
+.toast p{font-size:12px;color:#EFD5DA;margin-top:3px;line-height:1.35}
+.toast .ic{width:26px;height:26px;border-radius:50%;background:var(--accent);display:grid;place-items:center;flex:none;font-size:12px}
+
+/* ── MODAL ── */
+.modal{position:fixed;inset:0;z-index:70;display:none;place-items:center;padding:20px;background:rgba(27,18,21,.4)}
+.modal.on{display:grid}
+.sheet{background:var(--card);border-radius:var(--r);width:min(460px,100%);padding:24px;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.sheet h2{font-size:18px;font-weight:600;margin-bottom:4px}
+.sheet .hint{font-size:12px;color:var(--ink2);margin-bottom:18px}
+.sheet .fields{display:flex;flex-direction:column;gap:12px}
+.sheet-actions{display:flex;gap:10px;margin-top:20px}
+.sheet-actions .btn{flex:1;justify-content:center}
+.steps{display:flex;flex-direction:column;gap:12px;margin:18px 0 4px}
+.steps li{display:flex;gap:12px;font-size:13px;color:var(--ink2);line-height:1.45}
+.steps b{font-family:var(--mono);color:var(--accent);font-weight:600;flex:none;width:20px}
+
+/* ── PRICES VIEW ── */
+.pane{padding:28px 32px;display:none}
+.pane.on{display:block}
+.ptbl{width:100%;border-collapse:collapse;margin-top:18px;max-width:720px}
+.ptbl th{text-align:left;font-size:12px;font-weight:500;color:var(--ink2);padding:0 0 10px;border-bottom:1px solid var(--line)}
+.ptbl th:last-child,.ptbl td:last-child{text-align:right}
+.ptbl td{padding:14px 0;border-bottom:1px solid var(--line2);font-size:14px}
+.ptbl td:last-child{font-family:var(--mono);color:var(--wine);white-space:nowrap}
+.pane p.plead{font-size:14px;color:var(--ink2);max-width:60ch;line-height:1.55}
+
+/* ── BOT ── */
+.pane h2.ptitle{font-size:26px;font-weight:600;letter-spacing:-.02em;margin-bottom:10px}
+.bstep{margin:22px 0 26px;display:flex;flex-direction:column;gap:14px;max-width:620px}
+.bstep li{display:flex;gap:14px;font-size:14px;line-height:1.5;color:var(--ink2)}
+.bstep li b{font-family:var(--mono);color:var(--accent);font-weight:600;flex:none;width:16px}
+.bstep li strong{color:var(--ink);font-weight:600}
+.bot-form{display:flex;flex-direction:column;gap:14px;max-width:520px}
+.bot-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.bot-out{margin-top:22px;max-width:620px;border:1px solid var(--line);border-radius:var(--r2);padding:16px 18px;background:#fff}
+.bot-out code{display:block;font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--wine);
+  word-break:break-all;background:#F7F0EE;border-radius:8px;padding:10px 12px;margin:10px 0 12px}
+.bot-note{margin-top:22px;font-size:12px;line-height:1.55;color:var(--ink2);max-width:620px;
+  border-top:1px solid var(--line);padding-top:16px}
+.bot-status{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--ink2);margin-top:14px}
+.bot-status i{width:7px;height:7px;border-radius:50%;background:#C4C7CC;display:block}
+.bot-status.on i{background:#3F7A4F}
+.bot-status.on{color:#2F6440}
+
+/* ── GATE ── */
+.gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;
+  background:radial-gradient(120% 120% at 80% 0%,#751430 0%,#4C0C1D 45%,#26060F 100%)}
+.gate.off{display:none}
+.gate-box{width:min(340px,100%);color:#fff}
+.gate-box .b{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.gate-box .b span{color:var(--pink)}
+.gate-box .b small{display:block;font-size:12px;font-weight:500;color:rgba(255,255,255,.5);letter-spacing:.04em;margin-top:5px}
+.gate-box label{display:block;font-size:12px;color:rgba(255,255,255,.6);margin:34px 0 8px}
+.gate-box input{width:100%;height:46px;border-radius:10px;border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.07);color:#fff;padding:0 14px;font-size:18px;letter-spacing:.2em;outline:none}
+.gate-box input:focus{border-color:rgba(255,255,255,.5)}
+.gate-box .btn{width:100%;justify-content:center;height:44px;margin-top:12px;background:#fff;color:var(--wine)}
+.gate-box .btn:hover{background:#F7E7EA}
+.gate-err{font-size:12px;color:#F3B7C2;margin-top:10px;min-height:16px}
+.gate-hint{font-size:12px;line-height:1.5;color:rgba(255,255,255,.42);margin-top:26px;border-top:1px solid rgba(255,255,255,.14);padding-top:14px}
+
+@media(max-width:1080px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.search{display:none}}
+@media(max-width:900px){
+  body{overflow-x:hidden}
+  .app{grid-template-columns:1fr;min-height:0}
+  .side{position:static;height:auto;padding:16px 18px}
+  .nav{flex-direction:row;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .nav button{padding:8px 12px;white-space:nowrap;width:auto}
+  .nav button:nth-child(3){display:none}
+  .side-note{display:none}
+  .head{flex-wrap:wrap;padding:16px 18px;gap:10px}
+  .head > div:first-child{flex:1 1 100%}
+  .head h1{font-size:26px}
+  .head .grow{display:none}
+  .btn{height:34px;padding:0 6px 0 12px}
+  .avatar{width:34px;height:34px}
+  .stats{grid-template-columns:1fr 1fr;padding:0 18px}
+  .stat:nth-child(2){border-right:0}
+  .board-wrap{padding:16px 18px 28px}
+  .board{grid-template-columns:1fr;gap:18px}
+  .col-body{max-height:none;overflow:visible}
+  .lead-top{gap:8px}
+  .lead h3{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pane{padding:20px 18px}
+  .row2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="gate" id="gate">
+  <div class="gate-box">
+    <div class="b">MOISEEVA<span>.</span><small>админка</small></div>
+    <label for="pin">Код доступа</label>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="••••">
+    <button class="btn" id="pinGo" type="button">Войти <i>↗</i></button>
+    <p class="gate-err" id="pinErr"></p>
+    <p class="gate-hint">Демо-защита: код проверяется в самой странице. Настоящая защита от посторонних — только на сервере, см. подсказку ниже.</p>
+  </div>
+</div>
+<div class="app">
+  <aside class="side">
+    <div class="brand">MOISEEVA<span>.</span><small>Intelligence &amp; Automation</small></div>
+    <nav class="nav">
+      <button data-pane="board" class="on">Заявки <b id="navCount">0</b></button>
+      <button data-pane="prices">Услуги и цены</button>
+      <button data-pane="bot">Бот</button>
+      <button id="bellBtn2">Уведомления <b id="navCount2">0</b></button>
+    </nav>
+    <div class="side-note">
+      <b>Демо-режим</b>
+      Заявки видны только на этом устройстве. Чтобы они приходили вам в Telegram — нажмите «Подключить».
+      <button id="connectBtn">Как подключить</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="head">
+      <div>
+        <h1>Заявки</h1>
+        <div class="date" id="today">—</div>
+      </div>
+      <div class="grow"></div>
+      <label class="search">
+        <span>⌕</span>
+        <input id="search" type="search" placeholder="Найти заявку">
+      </label>
+      <button class="icon-btn" id="bellBtn" title="Уведомления">✉<span class="dot" id="bellCount" hidden>0</span></button>
+      <button class="btn" id="newBtn">Новая заявка <i>+</i></button>
+      <div class="avatar">ЕМ</div>
+    </header>
+
+    <section class="stats">
+      <div class="stat"><span>Новых заявок</span><b id="sNew">0</b></div>
+      <div class="stat"><span>В работе</span><b id="sWork">0</b></div>
+      <div class="stat"><span>Сумма в работе</span><b id="sSum">0<em>₽</em></b><p class="snote" id="sSumNote"></p></div>
+      <div class="stat"><span>Закрыто</span><b id="sDone">0</b></div>
+    </section>
+
+    <div class="board-wrap">
+      <div class="board" id="board"></div>
+    </div>
+
+    <div class="pane" id="pane-prices">
+      <p class="plead">Стоимость из прайса сайта — эти суммы подставляются в заявку, когда клиент выбирает услугу.</p>
+      <table class="ptbl">
+        <thead><tr><th>Услуга</th><th>Цена</th></tr></thead>
+        <tbody>
+          <tr><td>Внедрение CRM</td><td>от 20 000 ₽</td></tr>
+          <tr><td>Сайт или магазин</td><td>от 30 000 ₽</td></tr>
+          <tr><td>Чат-бот, мини-приложение</td><td>от 10 000 ₽</td></tr>
+          <tr><td>Технический аудит</td><td>25 000 ₽</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pane" id="pane-bot">
+      <h2 class="ptitle">Уведомления в Telegram</h2>
+      <p class="plead">Подключите своего бота — и о каждой заявке будет приходить сообщение в телефон. Токен хранится только здесь, на этом устройстве.</p>
+
+      <ol class="bstep">
+        <li><b>1</b><span>Откройте в Telegram <strong>@BotFather</strong>, отправьте <strong>/newbot</strong>, придумайте имя. В ответ он пришлёт токен вида <strong>123456789:AA…</strong></span></li>
+        <li><b>2</b><span>Напишите своему новому боту любое сообщение — без этого он не сможет вам писать. Свой номер (chat_id) узнайте у <strong>@userinfobot</strong>.</span></li>
+        <li><b>3</b><span>Вставьте токен и номер сюда, нажмите «Собрать ссылку» и откройте её на телефоне — бот пришлёт тестовое сообщение.</span></li>
+      </ol>
+
+      <div class="bot-form">
+        <div class="field"><label for="botToken">Токен бота</label><input id="botToken" type="text" placeholder="123456789:AA…" autocomplete="off" spellcheck="false"></div>
+        <div class="field"><label for="botChat">Ваш chat_id</label><input id="botChat" type="text" placeholder="например, 123456789" autocomplete="off" spellcheck="false"></div>
+        <div class="bot-actions">
+          <button class="btn" id="botSave" type="button">Сохранить <i>✓</i></button>
+          <button class="btn ghost" id="botBuild" type="button">Собрать ссылку</button>
+        </div>
+        <p class="bot-status" id="botStatus"><i></i><span>бот не подключён</span></p>
+      </div>
+
+      <div class="bot-out" id="botOut" hidden>
+        <p class="hint" style="font-size:12px;color:var(--ink2)">Проверочная ссылка — откройте её на телефоне, где установлен Telegram:</p>
+        <code id="botLink"></code>
+        <div class="bot-actions">
+          <button class="btn ghost" id="botCopy" type="button">Скопировать</button>
+          <a class="btn" id="botOpen" href="#" target="_blank" rel="noopener">Открыть <i>↗</i></a>
+        </div>
+      </div>
+
+      <p class="bot-note">Почему ссылка, а не кнопка «отправить»: страница живёт в браузере и не имеет права отправлять запросы в Telegram напрямую — это делает сервер. В рабочей версии тот же вызов выполняет сценарий в n8n: заявка → вебхук → сообщение вам в бота и сделка в CRM. Готовая заготовка сценария лежит рядом с админкой.</p>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="dr-head">
+    <div><small id="drId">Заявка</small><h2 id="drTitle">—</h2></div>
+    <button class="dr-close" id="drClose" aria-label="Закрыть">×</button>
+  </div>
+  <div class="dr-body">
+    <div class="field"><label for="fName">Имя</label><input id="fName" type="text"></div>
+    <div class="field"><label for="fContact">Связь — телефон или @telegram</label><input id="fContact" type="text"></div>
+    <div class="field"><label for="fService">Услуга</label>
+      <select id="fService">
+        <option>Внедрение CRM</option><option>Сайт или магазин</option>
+        <option>Чат-бот, мини-приложение</option><option>Технический аудит</option>
+        <option>Другое</option>
+      </select></div>
+    <div class="row2">
+      <div class="field"><label for="fPrice">Цена по прайсу, ₽</label><input id="fPrice" type="text" inputmode="numeric"></div>
+      <div class="field"><label for="fFinal">Итоговая стоимость, ₽</label><input id="fFinal" type="text" inputmode="numeric" placeholder="как договорились"></div>
+    </div>
+    <p class="fhint">В общую сумму идёт итоговая. Если она не заполнена, в карточке видно «от» по прайсу.</p>
+    <div class="field"><label for="fStatus">Статус</label>
+      <select id="fStatus">
+        <option value="new">Новая</option><option value="work">В работе</option>
+        <option value="sent">Отправлено КП</option><option value="done">Закрыта</option>
+      </select></div>
+    <div class="field"><label for="fNote">Комментарий</label><textarea id="fNote" placeholder="Что обсудили, что нужно сделать"></textarea></div>
+  </div>
+  <div class="dr-foot">
+    <button class="danger" id="drDelete">Удалить</button>
+    <button class="btn" id="drSave">Сохранить <i>✓</i></button>
+  </div>
+</aside>
+
+<div class="toasts" id="toasts"></div>
+
+<div class="modal" id="newModal">
+  <div class="sheet">
+    <h2>Новая заявка</h2>
+    <p class="hint">Так выглядит заявка, которая приходит с сайта. Сохраните — и придёт уведомление.</p>
+    <div class="fields">
+      <div class="field"><label for="nName">Имя</label><input id="nName" type="text" placeholder="Как обращаться"></div>
+      <div class="field"><label for="nContact">Связь</label><input id="nContact" type="text" placeholder="+7 ··· или @telegram"></div>
+      <div class="field"><label for="nService">Услуга</label>
+        <select id="nService">
+          <option>Внедрение CRM</option><option>Сайт или магазин</option>
+          <option>Чат-бот, мини-приложение</option><option>Технический аудит</option>
+          <option>Другое</option>
+        </select></div>
+    </div>
+    <div class="sheet-actions">
+      <button class="btn ghost" id="nCancel" type="button">Отмена</button>
+      <button class="btn" id="nSave" type="button">Добавить <i>↗</i></button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="connectModal">
+  <div class="sheet">
+    <h2>Как получать заявки в Telegram</h2>
+    <p class="hint">Сайт сам не может отправить сообщение — ему нужен посредник. У вас уже есть n8n и Albato.</p>
+    <ul class="steps">
+      <li><b>1</b><span>Форма на сайте отправляет заявку в вебхук n8n: имя, связь, услуга.</span></li>
+      <li><b>2</b><span>n8n пересылает её вам в Telegram и создаёт сделку в amoCRM или Битрикс24.</span></li>
+      <li><b>3</b><span>Эта страница читает тот же список, поэтому заявки видны здесь сразу.</span></li>
+    </ul>
+    <div class="sheet-actions"><button class="btn" id="cClose" type="button">Понятно</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const KEY='moiseeva_crm_v1';
+  const COLS=[{k:'new',t:'Новая'},{k:'work',t:'В работе'},{k:'sent',t:'Отправлено КП'},{k:'done',t:'Закрыта'}];
+  const PRICES={'Внедрение CRM':20000,'Сайт или магазин':30000,'Чат-бот, мини-приложение':10000,'Технический аудит':25000,'Другое':0};
+
+  const $=s=>document.querySelector(s);
+  const board=$('#board'), toasts=$('#toasts');
+  let leads=[], unread=0, current=null, query='';
+
+  /* gate */
+  const PIN='2026', OK='moiseeva_admin_ok';
+  (function(){
+    const g=document.getElementById('gate');
+    let ok=false;
+    try{ ok=Number(localStorage.getItem(OK)||0)>Date.now(); }catch(e){}
+    if(ok){ g.classList.add('off'); return; }
+    const inp=document.getElementById('pin'), err=document.getElementById('pinErr');
+    const go=function(){
+      if(inp.value.trim()===PIN){
+        try{ localStorage.setItem(OK,String(Date.now()+30*864e5)); }catch(e){}
+        g.classList.add('off');
+      }else{
+        err.textContent='Неверный код'; inp.value=''; inp.focus();
+      }
+    };
+    document.getElementById('pinGo').addEventListener('click',go);
+    inp.addEventListener('keydown',function(e){ if(e.key==='Enter')go(); });
+    setTimeout(function(){ inp.focus(); },120);
+  })();
+
+  /* storage */
+  async function load(){
+    let bridged=null, local=null;
+    try{
+      if(window.alow&&alow.storage){
+        const v=await Promise.race([alow.storage.get(KEY),new Promise(r=>setTimeout(()=>r(null),700))]);
+        if(v) bridged=JSON.parse(v);
+      }
+    }catch(e){}
+    try{ const v=localStorage.getItem(KEY); if(v) local=JSON.parse(v); }catch(e){}
+    if(Array.isArray(bridged)&&Array.isArray(local)) return local.length>=bridged.length?local:bridged;
+    return Array.isArray(bridged)?bridged:(Array.isArray(local)?local:null);
+  }
+  function save(){
+    const v=JSON.stringify(leads);
+    try{ localStorage.setItem(KEY,v); }catch(e){}
+    try{ if(window.alow&&alow.storage){ const p=alow.storage.set(KEY,v); if(p&&p.catch)p.catch(()=>{}); } }catch(e){}
+  }
+
+  /* helpers */
+  const MONTHS=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  const WEEK=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
+  const money=n=>{const v=Number(n)||0; return v?v.toLocaleString('ru-RU'):'—';};
+  function ago(ts){
+    const m=Math.round((Date.now()-ts)/60000);
+    if(m<1)return 'только что'; if(m<60)return m+' мин';
+    const h=Math.round(m/60); if(h<24)return h+' ч';
+    return Math.round(h/24)+' дн';
+  }
+  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  /* seed */
+  function seed(){
+    const now=Date.now(), H=3600000;
+    return [
+      {id:'L1',name:'Анна Ковалёва',contact:'@anna_kv',service:'Внедрение CRM',price:20000,status:'new',src:'Сайт',created:now-1.2*H,note:'Магазин косметики, заявки теряются в директе.'},
+      {id:'L2',name:'Игорь Лебедев',contact:'+7 900 000-00-00',service:'Сайт или магазин',price:30000,status:'work',src:'Сайт',created:now-26*H,note:'Нужен каталог и корзина, домен есть.'},
+      {id:'L3',name:'Марина Дёмина',contact:'@marina_studio',service:'Чат-бот, мини-приложение',price:10000,status:'sent',src:'Вручную',created:now-52*H,note:'Студия, запись через бота в Telegram.'},
+      {id:'L4',name:'Олег Ветров',contact:'+7 900 000-00-01',service:'Технический аудит',price:25000,status:'done',src:'Сайт',created:now-120*H,note:'Аудит воронки, отчёт отдан.'},
+      {id:'L5',name:'Дарья Соколова',contact:'@dasha_slk',service:'Сайт или магазин',price:30000,status:'new',src:'Сайт',created:now-3.5*H,note:'Салон красоты, нужна запись онлайн.'},
+      {id:'L6',name:'Кирилл Анохин',contact:'+7 900 000-00-02',service:'Внедрение CRM',price:20000,status:'work',src:'Сайт',created:now-30*H,note:'Оптовая торговля, 4 менеджера.'},
+      {id:'L7',name:'Елена Мирская',contact:'@elena_mir',service:'Чат-бот, мини-приложение',price:10000,status:'sent',src:'Сайт',created:now-68*H,note:'Школа, бот для заявок на пробный урок.'},
+      {id:'L8',name:'Павел Гущин',contact:'+7 900 000-00-03',service:'Технический аудит',price:25000,status:'work',src:'Вручную',created:now-8*H,note:'Просит посмотреть текущую воронку.'}
+    ];
+  }
+
+  /* render */
+  function stats(){
+    const n=leads.filter(l=>l.status==='new').length;
+    const w=leads.filter(l=>l.status==='work'||l.status==='sent').length;
+    const d=leads.filter(l=>l.status==='done').length;
+    const active=leads.filter(l=>l.status==='work'||l.status==='sent');
+    const sum=active.reduce((a,l)=>a+(Number(l.final)||0),0);
+    const missing=active.filter(l=>!(Number(l.final)>0)).length;
+    $('#sNew').textContent=n; $('#sWork').textContent=w;
+    $('#sSum').innerHTML=(sum?money(sum):'0')+'<em>₽</em>'; $('#sDone').textContent=d;
+    $('#sSumNote').textContent=missing?missing+' без итога':'';
+    $('#navCount').textContent=n;
+    const b=$('#bellCount'); b.textContent=unread; b.hidden=!unread; $('#navCount2').textContent=unread;
+    document.title=(unread?'('+unread+') ':'')+'Заявки · MOISEEVA';
+  }
+  function visible(l){
+    if(!query)return true;
+    const q=query.toLowerCase();
+    return (l.name+' '+l.contact+' '+l.service+' '+(l.note||'')).toLowerCase().includes(q);
+  }
+  function render(){
+    board.innerHTML=COLS.map(c=>{
+      const items=leads.filter(l=>l.status===c.k&&visible(l)).sort((a,b)=>b.created-a.created);
+      return '<section class="col" data-col="'+c.k+'">'+
+        '<div class="col-h"><h2>'+c.t+'</h2><b>'+items.length+'</b><span class="bar"></span></div>'+
+        '<div class="col-body" data-drop="'+c.k+'">'+
+          (items.length?items.map(card).join(''):'<div class="empty">Пока пусто</div>')+
+        '</div></section>';
+    }).join('');
+    bindBoard(); stats();
+  }
+  function card(l){
+    const sum=Number(l.final)>0?'<span class="sum">'+money(l.final)+' ₽</span>'
+      :(l.price?'<span class="sum from">от '+money(l.price)+' ₽</span>':'<span class="sum from"></span>');
+    return '<article class="lead" draggable="true" data-id="'+l.id+'" tabindex="0">'+
+      '<div class="lead-top"><h3>'+esc(l.name||'Без имени')+'</h3>'+sum+'</div>'+
+      '<div class="svc">'+esc(l.service||'Услуга не выбрана')+'</div>'+
+      '<div class="lead-meta"><span class="src">'+esc(l.src||'Сайт')+'</span><span class="sep"></span><span>'+ago(l.created)+'</span></div>'+
+    '</article>';
+  }
+  function bindBoard(){
+    board.querySelectorAll('.lead').forEach(el=>{
+      el.addEventListener('click',()=>openDrawer(el.dataset.id));
+      el.addEventListener('keydown',e=>{if(e.key==='Enter')openDrawer(el.dataset.id);});
+      el.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',el.dataset.id);el.style.opacity=.4;});
+      el.addEventListener('dragend',()=>{el.style.opacity=1;});
+    });
+    board.querySelectorAll('.col-body').forEach(zone=>{
+      zone.addEventListener('dragover',e=>{e.preventDefault();zone.classList.add('over');});
+      zone.addEventListener('dragleave',()=>zone.classList.remove('over'));
+      zone.addEventListener('drop',e=>{
+        e.preventDefault(); zone.classList.remove('over');
+        const id=e.dataTransfer.getData('text/plain');
+        const l=leads.find(x=>x.id===id); if(!l||l.status===zone.dataset.drop)return;
+        l.status=zone.dataset.drop; save(); render();
+      });
+    });
+  }
+
+  /* drawer */
+  function openDrawer(id){
+    const l=leads.find(x=>x.id===id); if(!l)return;
+    current=id;
+    $('#drId').textContent='Заявка '+l.id+' · '+ago(l.created)+' назад';
+    $('#drTitle').textContent=l.name||'Без имени';
+    $('#fName').value=l.name||''; $('#fContact').value=l.contact||'';
+    $('#fService').value=l.service||'Другое'; $('#fPrice').value=l.price||'';
+    $('#fFinal').value=Number(l.final)>0?l.final:'';
+    $('#fStatus').value=l.status; $('#fNote').value=l.note||'';
+    $('#drawer').classList.add('on'); $('#scrim').classList.add('on');
+    $('#drawer').setAttribute('aria-hidden','false');
+  }
+  function closeDrawer(){
+    current=null; $('#drawer').classList.remove('on'); $('#scrim').classList.remove('on');
+    $('#drawer').setAttribute('aria-hidden','true');
+  }
+  $('#scrim').addEventListener('click',closeDrawer);
+  $('#drClose').addEventListener('click',closeDrawer);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();$('#newModal').classList.remove('on');$('#connectModal').classList.remove('on');}});
+
+  $('#drSave').addEventListener('click',async()=>{
+    const l=leads.find(x=>x.id===current); if(!l)return;
+    l.name=$('#fName').value.trim(); l.contact=$('#fContact').value.trim();
+    l.service=$('#fService').value; l.price=Number(String($('#fPrice').value).replace(/\D/g,''))||0;
+    l.final=Number(String($('#fFinal').value).replace(/\D/g,''))||0;
+    l.status=$('#fStatus').value; l.note=$('#fNote').value.trim();
+    save(); render(); closeDrawer();
+    toast('Заявка сохранена', l.name+' · '+l.service);
+  });
+  $('#drDelete').addEventListener('click',async()=>{
+    const l=leads.find(x=>x.id===current); if(!l)return;
+    leads=leads.filter(x=>x.id!==current);
+    save(); render(); closeDrawer();
+    toast('Заявка удалена', l.name);
+  });
+  $('#fService').addEventListener('change',e=>{
+    const p=PRICES[e.target.value];
+    if(p)$('#fPrice').value=p;
+  });
+
+  /* new lead */
+  function showNew(){
+    $('#nName').value=''; $('#nContact').value=''; $('#nService').value='Внедрение CRM';
+    $('#newModal').classList.add('on'); setTimeout(()=>$('#nName').focus(),60);
+  }
+  $('#newBtn').addEventListener('click',showNew);
+  $('#nCancel').addEventListener('click',()=>$('#newModal').classList.remove('on'));
+  $('#nSave').addEventListener('click',async()=>{
+    const name=$('#nName').value.trim()||'Без имени';
+    const service=$('#nService').value;
+    const lead={id:'L'+Math.random().toString(36).slice(2,7).toUpperCase(),name,
+      contact:$('#nContact').value.trim(),service,price:PRICES[service]||0,status:'new',src:'Сайт',
+      created:Date.now(),note:''};
+    leads.unshift(lead);
+    $('#newModal').classList.remove('on');
+    save(); render();
+    notify(lead);
+  });
+
+  /* notifications */
+  function toast(title,text){
+    const el=document.createElement('div');
+    el.className='toast';
+    el.innerHTML='<div class="ic">✉</div><div><b>'+esc(title)+'</b><p>'+esc(text||'')+'</p></div>';
+    toasts.appendChild(el);
+    el.addEventListener('click',()=>el.remove());
+    setTimeout(()=>{el.style.transition='opacity .3s';el.style.opacity=0;setTimeout(()=>el.remove(),320);},6500);
+  }
+  function notify(lead){
+    unread++; stats();
+    toast('Новая заявка', lead.name+' · '+lead.service+(lead.price?' · '+money(lead.price)+' ₽':''));
+    try{
+      if('Notification' in window&&Notification.permission==='granted'){
+        new Notification('Новая заявка · MOISEEVA',{body:lead.name+' — '+lead.service});
+      }
+    }catch(e){}
+  }
+  function askPermission(){
+    try{
+      if('Notification' in window){
+        Notification.requestPermission().then(p=>{
+          toast(p==='granted'?'Уведомления включены':'Уведомления в браузере выключены',
+                p==='granted'?'Новая заявка всплывёт поверх других окон':'Разрешение можно дать в настройках браузера');
+        });
+      }else{ toast('Браузер не поддерживает уведомления','Заявка всё равно появится здесь и в счётчике'); }
+    }catch(e){ toast('Уведомления недоступны в этом окне','Счётчик и всплывающее сообщение работают'); }
+  }
+  $('#bellBtn').addEventListener('click',()=>{unread=0;stats();askPermission();});
+  $('#bellBtn2').addEventListener('click',()=>{unread=0;stats();askPermission();});
+
+  /* views */
+  document.querySelectorAll('.nav [data-pane]').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('.nav [data-pane]').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');
+      const pane=b.dataset.pane;
+      document.querySelector('.board-wrap').style.display=pane==='board'?'':'none';
+      document.querySelector('.stats').style.display=pane==='board'?'':'none';
+      document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='pane-'+pane));
+    });
+  });
+
+  /* bot */
+  const BOT='moiseeva_bot_v1';
+  function botState(){
+    try{ return JSON.parse(localStorage.getItem(BOT)||'{}')||{}; }catch(e){ return {}; }
+  }
+  function paintBot(){
+    const s=botState(), el=$('#botStatus');
+    if(s.token&&s.chat){
+      el.classList.add('on');
+      el.querySelector('span').textContent='подключён · chat_id '+s.chat;
+    }else{
+      el.classList.remove('on');
+      el.querySelector('span').textContent='бот не подключён';
+    }
+  }
+  $('#botSave').addEventListener('click',()=>{
+    const token=$('#botToken').value.trim(), chat=$('#botChat').value.trim();
+    try{ localStorage.setItem(BOT,JSON.stringify({token,chat})); }catch(e){}
+    paintBot();
+    toast('Настройки бота сохранены', chat?'chat_id '+chat:'без chat_id сообщение не уйдёт');
+  });
+  function buildLink(){
+    const token=$('#botToken').value.trim(), chat=$('#botChat').value.trim();
+    if(!/^\d+:[\w-]{20,}$/.test(token)){
+      toast('Проверьте токен','Он выглядит так: 123456789:AA…'); return;
+    }
+    if(!chat){ toast('Не хватает chat_id','Его присылает @userinfobot'); return; }
+    const text=encodeURIComponent('MOISEEVA · проверка связи. Этот бот будет присылать заявки.');
+    const url='https://api.telegram.org/bot'+token+'/sendMessage?chat_id='+encodeURIComponent(chat)+'&text='+text;
+    $('#botLink').textContent=url;
+    $('#botOpen').href=url;
+    $('#botOut').hidden=false;
+    try{ localStorage.setItem(BOT,JSON.stringify({token,chat})); }catch(e){}
+    paintBot();
+  }
+  $('#botBuild').addEventListener('click',buildLink);
+  $('#botCopy').addEventListener('click',()=>{
+    const t=$('#botLink').textContent;
+    const done=()=>toast('Ссылка скопирована','Вставьте её в браузер телефона');
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done).catch(done); }
+    else{
+      const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta);
+      ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); done();
+    }
+  });
+
+  (function fillBot(){
+    const s=botState();
+    if(s.token)$('#botToken').value=s.token;
+    if(s.chat)$('#botChat').value=s.chat;
+    paintBot();
+  })();
+  $('#connectBtn').addEventListener('click',()=>$('#connectModal').classList.add('on'));
+  $('#cClose').addEventListener('click',()=>$('#connectModal').classList.remove('on'));
+  $('#search').addEventListener('input',e=>{query=e.target.value.trim();render();});
+
+  /* boot */
+  (function init(){
+    const d=new Date();
+    $('#today').textContent=WEEK[d.getDay()]+', '+d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear();
+    leads=seed(); render();
+    load().then(v=>{
+      if(Array.isArray(v)){ leads=v; render(); }
+      else { save(); }
+    }).catch(()=>{ save(); });
+  })();
+})();
+</script>
+</body>
+</html>
