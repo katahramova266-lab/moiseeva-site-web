@@ -71,7 +71,7 @@ h2 .soft{color:var(--soft)}
   display:flex;flex-direction:column;min-height:inherit}
 .hero .chip{background:rgba(255,255,255,.12);color:#F6E6E9;backdrop-filter:blur(10px)}
 .hero h1{margin-top:22px;font-size:clamp(46px,6.2vw,var(--title));font-weight:600;line-height:.98;letter-spacing:-.035em;max-width:10ch}
-.hero h1 span{color:#E7AEBB;font-weight:400;display:block;font-size:.62em;letter-spacing:-.02em;margin-top:.12em;line-height:1.05}
+.hero h1 span{color:#E7AEBB;font-weight:400;display:block;font-size:min(.62em,8.4vw);letter-spacing:-.02em;margin-top:.12em;line-height:1.05;white-space:nowrap}
 .hero p.lead{margin-top:22px;font-size:clamp(17px,1.4vw,20px);line-height:1.5;max-width:30ch;color:#F2DDE1}
 .hero .btn{margin-top:32px;align-self:flex-start}
 .stats{display:flex;gap:clamp(24px,4vw,56px);margin-top:auto;padding-top:48px}
@@ -175,14 +175,34 @@ h2 .soft{color:var(--soft)}
   .pt{position:relative;inset:auto;width:auto}
 }
 /* ── ABOUT ── */
-.about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-.edu-list{display:flex;flex-direction:column}
-.edu-item{display:grid;grid-template-columns:40px 1fr;gap:16px;padding:26px 0;border-top:1px solid var(--line)}
-.edu-item:last-child{border-bottom:1px solid var(--line)}
-.edu-num{font-size:14px;font-weight:600;color:var(--accent);padding-top:3px}
-.edu-item h4{font-size:20px;font-weight:600;color:var(--ink);margin:0 0 6px}
-.edu-item p{font-size:16px;color:var(--ink2);margin:0;line-height:1.5}
-.edu-item.on h4{color:var(--accent)}
+.about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:start}
+.about-rule{width:72px;height:1px;background:var(--gold);margin-top:22px}
+/* timeline of degrees */
+.tl{list-style:none;position:relative;padding-left:46px}
+.tl::before{content:"";position:absolute;left:14px;top:16px;bottom:16px;width:1px;background:linear-gradient(180deg,rgba(57,10,23,.14),rgba(120,13,43,.3))}
+.tl-item{position:relative;padding-bottom:clamp(28px,3.4vw,40px)}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:"";position:absolute;left:-46px;top:3px;width:29px;height:29px;border-radius:50%;
+  background:#fff;border:1px solid rgba(57,10,23,.16);box-shadow:0 0 0 5px var(--card);z-index:1}
+.tl-item.on::before{background:var(--accent);border-color:var(--accent)}
+.tl-num{position:absolute;left:-46px;top:9px;width:29px;text-align:center;z-index:2;
+  font-size:12px;font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums}
+.tl-item.on .tl-num{color:#fff}
+.tl-lvl{display:inline-block;font-size:13px;font-weight:600;color:var(--ink2);background:#EFE6E4;border-radius:999px;padding:5px 12px}
+.tl-item.on .tl-lvl{background:rgba(120,13,43,.1);color:var(--accent)}
+.tl-item h4{font-size:20px;font-weight:600;color:var(--ink);margin:10px 0 6px;line-height:1.2;letter-spacing:-.015em}
+.tl-item.on h4{color:var(--accent)}
+.tl-item p{font-size:16px;color:var(--ink2);margin:0;line-height:1.5}
+/* right column */
+.about-side{display:flex;flex-direction:column}
+.about-text{font-size:clamp(17px,1.5vw,19px);line-height:1.6;color:var(--ink2);max-width:44ch}
+.about-card{background:#fff;border:1px solid var(--line);border-radius:var(--r2);padding:clamp(20px,2.2vw,28px);margin-top:26px}
+.about-card-t{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.role{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:baseline;padding:13px 0;border-top:1px solid var(--line)}
+.role:first-of-type{border-top:0;padding-top:10px}
+.role:last-child{padding-bottom:0}
+.role b{font-size:16px;font-weight:600;color:var(--ink)}
+.role span{font-size:14px;color:var(--ink2);text-align:right}
 .lang-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .lang-tag{background:#fff;border:1px solid var(--line);border-radius:100px;padding:8px 16px;font-size:14px;color:var(--ink2);font-weight:500}
 .sub{margin-top:32px;font-size:14px;font-weight:600;color:var(--ink2)}
@@ -375,7 +395,6 @@ h2 .soft{color:var(--soft)}
       </div>
     </div>
   </div>
-  <p class="fan-hint">Нажмите на карточку — покажу, что входит в услугу</p>
 </section>
 
 <section class="block tech" id="tech">
@@ -398,32 +417,36 @@ h2 .soft{color:var(--soft)}
   <div class="in">
     <span class="chip">Обо мне</span>
     <h2 style="margin-top:18px">Три ступени <span class="soft">образования</span></h2>
-    <div class="about-wrap" style="margin-top:40px">
-      <div class="edu-list">
-        <div class="edu-item">
-          <span class="edu-num">01</span>
-          <div>
-            <h4>Техник по защите информации</h4>
-            <p>СПО · Безопасность данных и систем</p>
-          </div>
+    <div class="about-rule"></div>
+    <div class="about-wrap" style="margin-top:clamp(32px,4vw,52px)">
+      <ol class="tl">
+        <li class="tl-item">
+          <span class="tl-num">01</span>
+          <span class="tl-lvl">СПО</span>
+          <h4>Техник по защите информации</h4>
+          <p>Безопасность данных и систем</p>
+        </li>
+        <li class="tl-item">
+          <span class="tl-num">02</span>
+          <span class="tl-lvl">Бакалавриат</span>
+          <h4>Разработчик искусственного интеллекта</h4>
+          <p>Программирование и прикладной ИИ</p>
+        </li>
+        <li class="tl-item on">
+          <span class="tl-num">03</span>
+          <span class="tl-lvl">Магистратура · завершаю</span>
+          <h4>Менеджмент</h4>
+          <p>Управление бизнесом и людьми, бизнес-процессы, системная аналитика</p>
+        </li>
+      </ol>
+      <div class="about-side">
+        <p class="about-text">В IT с 2018 года. Соединяю инженерное образование, разработку искусственного интеллекта и управление бизнесом. Смотрю на задачу и как инженер, и как управленец.</p>
+        <div class="about-card">
+          <p class="about-card-t">Три взгляда на одну задачу</p>
+          <div class="role"><b>Инженер</b><span>системы, данные, безопасность</span></div>
+          <div class="role"><b>Разработчик ИИ</b><span>код и автоматизация</span></div>
+          <div class="role"><b>Управленец</b><span>процессы и команда</span></div>
         </div>
-        <div class="edu-item">
-          <span class="edu-num">02</span>
-          <div>
-            <h4>Разработчик искусственного интеллекта</h4>
-            <p>Бакалавриат · Программирование и прикладной ИИ</p>
-          </div>
-        </div>
-        <div class="edu-item on">
-          <span class="edu-num">03</span>
-          <div>
-            <h4>Менеджмент</h4>
-            <p>Магистратура · завершаю<br>Управление бизнесом и людьми, бизнес-процессы, системная аналитика</p>
-          </div>
-        </div>
-      </div>
-      <div>
-        <p style="font-size:16px;color:var(--ink2);line-height:1.7">В IT с 2018 года. Соединяю инженерное образование, разработку искусственного интеллекта и управление бизнесом. Смотрю на задачу и как инженер, и как управленец.</p>
         <p class="sub">Платформы и инструменты</p>
         <div class="lang-row">
           <span class="lang-tag">Tilda</span><span class="lang-tag">n8n</span><span class="lang-tag">Albato</span><span class="lang-tag">amoCRM</span><span class="lang-tag">Битрикс24</span><span class="lang-tag">1С</span><span class="lang-tag">BotHelp</span><span class="lang-tag">SaleBot</span>
