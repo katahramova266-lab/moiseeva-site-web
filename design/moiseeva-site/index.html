@@ -175,40 +175,57 @@ h2 .soft{color:var(--soft)}
   .pt{position:relative;inset:auto;width:auto}
 }
 /* ── ABOUT ── */
-.about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:start}
-.about-rule{width:72px;height:1px;background:var(--gold);margin-top:22px}
-.about-quote{font-size:clamp(25px,3.3vw,42px);line-height:1.12;letter-spacing:-.028em;font-weight:600;color:var(--ink);
-  max-width:20ch;margin-top:clamp(24px,3vw,38px)}
+.about-top{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(30px,4.6vw,68px);
+  align-items:stretch;margin-top:clamp(32px,4vw,54px)}
+.about-body{display:flex;flex-direction:column;justify-content:center;height:100%}
+.about-photo{position:relative}
+.about-frame{position:relative}
+.about-frame::after{content:"";position:absolute;inset:16px -16px -16px 16px;border:1px solid var(--gold);
+  border-radius:var(--r2);pointer-events:none}
+.about-frame img{position:relative;z-index:1;width:100%;aspect-ratio:1/1.15;object-fit:cover;object-position:50% 14%;
+  border-radius:var(--r2)}
+.about-cap{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-top:16px;font-size:13px;color:var(--ink2)}
+.about-cap b{font-size:14px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.about-quote{font-size:clamp(26px,2.7vw,36px);line-height:1.14;letter-spacing:-.028em;font-weight:600;color:var(--ink);max-width:22ch}
 .about-quote .soft{color:var(--soft)}
-/* timeline of degrees */
-.tl{list-style:none;position:relative;padding-left:46px}
-.tl::before{content:"";position:absolute;left:14px;top:16px;bottom:16px;width:1px;background:linear-gradient(180deg,rgba(57,10,23,.14),rgba(120,13,43,.3))}
-.tl-item{position:relative;padding-bottom:clamp(28px,3.4vw,40px)}
-.tl-item:last-child{padding-bottom:0}
-.tl-item::before{content:"";position:absolute;left:-46px;top:3px;width:29px;height:29px;border-radius:50%;
-  background:#fff;border:1px solid rgba(57,10,23,.16);box-shadow:0 0 0 5px var(--card);z-index:1}
-.tl-item.on::before{background:var(--accent);border-color:var(--accent)}
-.tl-num{position:absolute;left:-46px;top:9px;width:29px;text-align:center;z-index:2;
-  font-size:12px;font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums}
-.tl-item.on .tl-num{color:#fff}
-.tl-lvl{display:inline-block;font-size:13px;font-weight:600;color:var(--ink2);background:#EFE6E4;border-radius:999px;padding:5px 12px}
-.tl-item.on .tl-lvl{background:rgba(120,13,43,.1);color:var(--accent)}
-.tl-item h4{font-size:20px;font-weight:600;color:var(--ink);margin:10px 0 6px;line-height:1.2;letter-spacing:-.015em}
-.tl-item.on h4{color:var(--accent)}
-.tl-item p{font-size:16px;color:var(--ink2);margin:0;line-height:1.5}
-/* right column */
-.about-side{display:flex;flex-direction:column}
-.about-text{font-size:clamp(17px,1.5vw,19px);line-height:1.6;color:var(--ink2);max-width:44ch}
-.about-card{background:#fff;border:1px solid var(--line);border-radius:var(--r2);padding:clamp(20px,2.2vw,28px);margin-top:26px}
-.about-card-t{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:4px}
-.role{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:baseline;padding:13px 0;border-top:1px solid var(--line)}
-.role:first-of-type{border-top:0;padding-top:10px}
-.role:last-child{padding-bottom:0}
-.role b{font-size:16px;font-weight:600;color:var(--ink)}
-.role span{font-size:14px;color:var(--ink2);text-align:right}
-.lang-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.about-text{font-size:clamp(16px,1.55vw,19px);line-height:1.62;color:var(--ink2);max-width:50ch;
+  margin-top:clamp(18px,2vw,26px);margin-bottom:clamp(28px,3vw,40px)}
+.roles{list-style:none;margin-top:clamp(26px,2.8vw,34px);border-top:1px solid var(--line)}
+.role{display:grid;grid-template-columns:auto 1fr auto;gap:6px 16px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--line)}
+.role i{font-style:normal;font-size:12px;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.role b{font-size:clamp(17px,1.45vw,19px);font-weight:600;color:var(--ink);letter-spacing:-.012em}
+.role span{font-size:14px;line-height:1.4;color:var(--ink2);text-align:right}
+/* education strip */
+.deg{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.6vw,44px);margin-top:clamp(32px,3.6vw,52px);
+  padding:clamp(26px,3.2vw,44px);border-radius:var(--r2);color:#fff;
+  background:linear-gradient(118deg,#410C1D 0%,#2B0713 100%)}
+.deg-item{position:relative}
+.deg-item + .deg-item{border-left:1px solid rgba(255,255,255,.15);padding-left:clamp(18px,2.6vw,44px)}
+.deg-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.deg-n{font-size:12px;font-weight:600;letter-spacing:.16em;color:var(--gold)}
+.deg-lvl{display:inline-block;font-size:13px;font-weight:600;color:#F4D6DC;background:rgba(255,255,255,.1);
+  border-radius:999px;padding:5px 12px;white-space:nowrap}
+.deg-item.on .deg-lvl{background:var(--gold);color:#2B0713}
+.deg-item h4{font-size:clamp(18px,1.55vw,21px);font-weight:600;line-height:1.22;letter-spacing:-.015em;margin:16px 0 6px;min-height:2.44em}
+.deg-item p{font-size:15px;line-height:1.5;color:#E6C6CE}
+/* tags */
+.lang-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .lang-tag{background:#fff;border:1px solid var(--line);border-radius:100px;padding:8px 16px;font-size:14px;color:var(--ink2);font-weight:500}
-.sub{margin-top:32px;font-size:14px;font-weight:600;color:var(--ink2)}
+.sub{margin-top:clamp(28px,3vw,40px);font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--ink2)}
+@media(max-width:900px){
+  .about-top{grid-template-columns:1fr;gap:30px}
+  .about-body{height:auto}
+  .about-frame img{aspect-ratio:5/4;object-position:50% 18%}
+  .about-frame::after{inset:10px -10px -10px 10px}
+  .about-cap span{display:none}
+  .about-quote{max-width:20ch;margin-top:4px}
+  .roles{margin-top:30px}
+  .role{grid-template-columns:auto 1fr;gap:2px 14px}
+  .role span{grid-column:2;text-align:left}
+  .deg{grid-template-columns:1fr;gap:22px}
+  .deg-item + .deg-item{border-left:0;border-top:1px solid rgba(255,255,255,.15);padding-left:0;padding-top:22px}
+  .deg-item h4{min-height:0}
+}
 /* ── CLIENTS ── */
 .cl-sec{background:radial-gradient(100% 130% at 82% 0%,#751430 0%,#4C0C1D 48%,#280610 100%);color:#fff}
 .cl-sec .chip{background:rgba(255,255,255,.13);color:#F6E6E9}
@@ -280,7 +297,7 @@ h2 .soft{color:var(--soft)}
 .foot-links a:hover{color:#E9A9B8}
 .admin-key{color:rgba(232,205,211,.28);text-decoration:none;font-size:18px;line-height:1;padding:0 4px;margin-left:auto;transition:color .2s}
 .admin-key:hover{color:#E9A9B8}
-@media(max-width:900px){.about-wrap,.contact-wrap,.contact-grid{grid-template-columns:1fr;gap:40px}.cl-grid{grid-template-columns:repeat(2,1fr);gap:12px;margin-top:32px}.cl-img{border-radius:18px}
+@media(max-width:900px){.contact-wrap,.contact-grid{grid-template-columns:1fr;gap:40px}.cl-grid{grid-template-columns:repeat(2,1fr);gap:12px;margin-top:32px}.cl-img{border-radius:18px}
 .cl:last-child{grid-column:span 2}.cl:last-child .cl-img{aspect-ratio:16/10}
 .cl-body{margin-top:10px;padding-top:10px;gap:8px}.cl h4{font-size:14px}.cl-num{font-size:12px}.price-tbl th:nth-child(2),.price-tbl td:nth-child(2){display:none}.contact-steps{flex-wrap:wrap;gap:16px}.contact-steps li{flex:1 1 100%;flex-direction:row;align-items:baseline;gap:12px}.contact-steps span{font-size:16px}.site-footer .in{flex-direction:column;align-items:flex-start;gap:8px}}
 </style>
@@ -419,47 +436,53 @@ h2 .soft{color:var(--soft)}
 <section class="block" id="about">
   <div class="in">
     <span class="chip">Обо мне</span>
-    <h2 style="margin-top:18px">Три ступени <span class="soft">образования</span></h2>
-    <div class="about-rule"></div>
-    <p class="about-quote">Сначала процесс.<br><span class="soft">Потом инструменты.</span></p>
-    <div class="about-wrap" style="margin-top:clamp(32px,4vw,52px)">
-      <ol class="tl">
-        <li class="tl-item">
-          <span class="tl-num">01</span>
-          <span class="tl-lvl">СПО</span>
-          <h4>Техник по защите информации</h4>
-          <p>Безопасность данных и систем</p>
-        </li>
-        <li class="tl-item">
-          <span class="tl-num">02</span>
-          <span class="tl-lvl">Бакалавриат</span>
-          <h4>Разработчик искусственного интеллекта</h4>
-          <p>Программирование и прикладной ИИ</p>
-        </li>
-        <li class="tl-item on">
-          <span class="tl-num">03</span>
-          <span class="tl-lvl">Магистратура · завершаю</span>
-          <h4>Менеджмент</h4>
-          <p>Управление бизнесом и людьми, бизнес-процессы, системная аналитика</p>
-        </li>
-      </ol>
-      <div class="about-side">
-        <p class="about-text">В IT с 2018 года. Соединяю инженерное образование, разработку искусственного интеллекта и управление бизнесом. Смотрю на задачу и как инженер, и как управленец.</p>
-        <div class="about-card">
-          <p class="about-card-t">Три взгляда на одну задачу</p>
-          <div class="role"><b>Инженер</b><span>системы, данные, безопасность</span></div>
-          <div class="role"><b>Разработчик ИИ</b><span>код и автоматизация</span></div>
-          <div class="role"><b>Управленец</b><span>процессы и команда</span></div>
+    <h2 style="margin-top:18px">Три образования. <span class="soft">Одна задача.</span></h2>
+
+    <div class="about-top">
+      <div class="about-photo">
+        <div class="about-frame">
+          <img src="img/portrait-burgundy.png" alt="Екатерина Моисеева" loading="lazy">
         </div>
-        <p class="sub">Платформы и инструменты</p>
-        <div class="lang-row">
-          <span class="lang-tag">Tilda</span><span class="lang-tag">n8n</span><span class="lang-tag">Albato</span><span class="lang-tag">amoCRM</span><span class="lang-tag">Битрикс24</span><span class="lang-tag">1С</span><span class="lang-tag">BotHelp</span><span class="lang-tag">SaleBot</span>
-        </div>
-        <p class="sub">Языки программирования</p>
-        <div class="lang-row">
-          <span class="lang-tag">JavaScript</span><span class="lang-tag">Python</span><span class="lang-tag">C++</span><span class="lang-tag">C#</span><span class="lang-tag">HTML / CSS</span>
-        </div>
+        <p class="about-cap"><b>Екатерина Моисеева</b><span>MOISEEVA · Intelligence &amp; Automation</span></p>
       </div>
+
+      <div class="about-body">
+        <p class="about-quote">Сначала процесс.<br><span class="soft">Потом инструменты.</span></p>
+        <p class="about-text">В IT с 2018 года. Соединяю инженерное образование, разработку искусственного интеллекта и управление бизнесом. Смотрю на задачу и как инженер, и как управленец.</p>
+        <ul class="roles">
+          <li class="role"><i>01</i><b>Инженер</b><span>системы, данные, безопасность</span></li>
+          <li class="role"><i>02</i><b>Разработчик ИИ</b><span>код и автоматизация</span></li>
+          <li class="role"><i>03</i><b>Управленец</b><span>процессы и команда</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="sub">Образование</p>
+    <div class="deg">
+      <article class="deg-item">
+        <div class="deg-top"><span class="deg-n">01</span><span class="deg-lvl">СПО</span></div>
+        <h4>Техник по защите информации</h4>
+        <p>Безопасность данных и систем</p>
+      </article>
+      <article class="deg-item">
+        <div class="deg-top"><span class="deg-n">02</span><span class="deg-lvl">Бакалавриат</span></div>
+        <h4>Разработчик искусственного интеллекта</h4>
+        <p>Программирование и прикладной ИИ</p>
+      </article>
+      <article class="deg-item on">
+        <div class="deg-top"><span class="deg-n">03</span><span class="deg-lvl">Магистратура · завершаю</span></div>
+        <h4>Менеджмент</h4>
+        <p>Управление бизнесом и людьми, бизнес-процессы, системная аналитика</p>
+      </article>
+    </div>
+
+    <p class="sub">Платформы и инструменты</p>
+    <div class="lang-row">
+      <span class="lang-tag">Tilda</span><span class="lang-tag">n8n</span><span class="lang-tag">Albato</span><span class="lang-tag">amoCRM</span><span class="lang-tag">Битрикс24</span><span class="lang-tag">1С</span><span class="lang-tag">BotHelp</span><span class="lang-tag">SaleBot</span>
+    </div>
+    <p class="sub">Языки программирования</p>
+    <div class="lang-row">
+      <span class="lang-tag">JavaScript</span><span class="lang-tag">Python</span><span class="lang-tag">C++</span><span class="lang-tag">C#</span><span class="lang-tag">HTML / CSS</span>
     </div>
   </div>
 </section>
