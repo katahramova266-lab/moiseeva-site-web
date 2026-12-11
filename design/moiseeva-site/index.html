@@ -177,6 +177,9 @@ h2 .soft{color:var(--soft)}
 /* ── ABOUT ── */
 .about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:start}
 .about-rule{width:72px;height:1px;background:var(--gold);margin-top:22px}
+.about-quote{font-size:clamp(25px,3.3vw,42px);line-height:1.12;letter-spacing:-.028em;font-weight:600;color:var(--ink);
+  max-width:20ch;margin-top:clamp(24px,3vw,38px)}
+.about-quote .soft{color:var(--soft)}
 /* timeline of degrees */
 .tl{list-style:none;position:relative;padding-left:46px}
 .tl::before{content:"";position:absolute;left:14px;top:16px;bottom:16px;width:1px;background:linear-gradient(180deg,rgba(57,10,23,.14),rgba(120,13,43,.3))}
@@ -418,6 +421,7 @@ h2 .soft{color:var(--soft)}
     <span class="chip">Обо мне</span>
     <h2 style="margin-top:18px">Три ступени <span class="soft">образования</span></h2>
     <div class="about-rule"></div>
+    <p class="about-quote">Сначала процесс.<br><span class="soft">Потом инструменты.</span></p>
     <div class="about-wrap" style="margin-top:clamp(32px,4vw,52px)">
       <ol class="tl">
         <li class="tl-item">
