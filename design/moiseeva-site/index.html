@@ -456,6 +456,7 @@ h2 .soft{color:var(--soft)}
 .cl:last-child{grid-column:span 2}.cl:last-child .cl-img{aspect-ratio:16/10}
 .cl-body{margin-top:10px;padding-top:10px;gap:8px}.cl h4{font-size:14px}.cl-num{font-size:12px}.price-tbl th:nth-child(2),.price-tbl td:nth-child(2){display:none}.contact-steps{flex-wrap:wrap;gap:16px}.contact-steps li{flex:1 1 100%;flex-direction:row;align-items:baseline;gap:12px}.contact-steps span{font-size:16px}.site-footer .in{flex-direction:column;align-items:flex-start;gap:8px}}
 </style>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 <div class="shell">
@@ -753,6 +754,7 @@ h2 .soft{color:var(--soft)}
         <input type="text" name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <label class="f-consent"><input type="checkbox" name="consent"><span>Согласен(на) на обработку персональных данных в соответствии с <a href="legal/privacy.html" target="_blank">Политикой</a> и <a href="legal/consent.html" target="_blank">Согласием</a></span></label>
         <label class="f-consent"><input type="checkbox" name="subscribe"><span>Хочу получать полезные материалы и предложения — по желанию</span></label>
+        <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-theme="light" data-size="flexible"></div>
         <button type="submit" class="btn">Отправить <i>↗</i></button>
       </form>
     </div>
@@ -875,13 +877,15 @@ drawer.addEventListener('click',e=>{
     };
     if(LEAD_WEBHOOK){
       try{
+        const tsEl=form.querySelector('[name="cf-turnstile-response"]');
+        const tsToken=tsEl?tsEl.value:'';
         fetch(LEAD_WEBHOOK,{method:'POST',mode:'cors',cache:'no-store',
           headers:{'Content-Type':'application/json'},
           body:JSON.stringify({
             name:lead.name, contact:lead.contact, message:lead.note,
             service:svc||'Другое', subscribed:lead.subscribed,
             consentAt:lead.consentAt, page:location.pathname,
-            _hp:val('_hp')
+            _hp:val('_hp'), 'cf-turnstile-response':tsToken
           })}).catch(()=>{});
       }catch(err){}
     }
