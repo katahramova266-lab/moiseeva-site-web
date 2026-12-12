@@ -876,9 +876,17 @@ drawer.addEventListener('click',e=>{
       consentAt:Date.now(),subscribed:!!(sub&&sub.checked)
     };
     if(LEAD_WEBHOOK){
+      const btn=form.querySelector('button');
+      const old=btn?btn.innerHTML:'';
+      const tsEl=form.querySelector('[name="cf-turnstile-response"]');
+      const tsToken=tsEl?tsEl.value:'';
+      if(btn){btn.disabled=true;btn.innerHTML='Отправляю…';}
+      const fail=function(){
+        if(btn){btn.innerHTML='Не отправилось — попробуйте ещё раз';btn.disabled=false;
+          setTimeout(()=>{btn.innerHTML=old;},4000);}
+        if(window.turnstile)try{window.turnstile.reset();}catch(e){}
+      };
       try{
-        const tsEl=form.querySelector('[name="cf-turnstile-response"]');
-        const tsToken=tsEl?tsEl.value:'';
         fetch(LEAD_WEBHOOK,{method:'POST',mode:'cors',cache:'no-store',
           headers:{'Content-Type':'application/json'},
           body:JSON.stringify({
@@ -886,8 +894,21 @@ drawer.addEventListener('click',e=>{
             service:svc||'Другое', subscribed:lead.subscribed,
             consentAt:lead.consentAt, page:location.pathname,
             _hp:val('_hp'), 'cf-turnstile-response':tsToken
-          })}).catch(()=>{});
-      }catch(err){}
+          })})
+        .then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+        .then(d=>{
+          if(!d||d.ok!==true) throw new Error('no ok');
+          if(window.moGoal)window.moGoal('lead');
+          form.querySelectorAll('input,textarea').forEach(i=>{i.value='';i.checked=false;});
+          const sel=form.querySelector('select');
+          if(sel){sel.value='';sel.classList.add('placeholder');}
+          if(btn){btn.innerHTML='Заявка отправлена ✓';
+            setTimeout(()=>{btn.innerHTML=old;btn.disabled=false;},3200);}
+          if(window.turnstile)try{window.turnstile.reset();}catch(e){}
+        })
+        .catch(fail);
+      }catch(err){fail();}
+      return;
     }
     if(window.moGoal)window.moGoal('lead');
     form.querySelectorAll('input,textarea').forEach(i=>{i.value='';i.checked=false;});
