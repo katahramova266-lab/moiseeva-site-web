@@ -423,9 +423,13 @@ h2 .soft{color:var(--soft)}
   box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
 .contact-form h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
 .contact-form p.f-note{font-size:14px;color:var(--ink2);margin-bottom:8px;line-height:1.4}
-.contact-form input,.contact-form textarea{background:#F7F1F0;border:1px solid transparent;border-radius:14px;padding:15px 18px;font-family:var(--sans);font-size:16px;color:var(--ink);outline:none;transition:border-color .2s,background .2s}
+.contact-form input,.contact-form textarea,.contact-form select{background:#F7F1F0;border:1px solid transparent;border-radius:14px;padding:15px 18px;font-family:var(--sans);font-size:16px;color:var(--ink);outline:none;transition:border-color .2s,background .2s}
+.contact-form select{appearance:none;-webkit-appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23780D2B' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 18px center;padding-right:44px}
+.contact-form select.placeholder{color:#8E8287}
 .contact-form input::placeholder,.contact-form textarea::placeholder{color:#8E8287}
-.contact-form input:focus,.contact-form textarea:focus{border-color:rgba(120,13,43,.4);background:#fff}
+.contact-form input:focus,.contact-form textarea:focus,.contact-form select:focus{border-color:rgba(120,13,43,.4);background:#fff}
 .contact-form textarea{min-height:112px;resize:vertical}
 .f-consent{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.4;color:var(--ink2);cursor:pointer;padding:2px 2px 0}
 .f-consent input{appearance:none;-webkit-appearance:none;width:18px;height:18px;flex:none;margin-top:1px;border-radius:5px;
@@ -736,6 +740,15 @@ h2 .soft{color:var(--soft)}
         <p class="f-note">Отвечу и задам пару вопросов, чтобы понять объём</p>
         <input type="text" name="name" placeholder="Ваше имя" aria-label="Ваше имя">
         <input type="text" name="contact" placeholder="Телефон или Telegram" aria-label="Телефон или Telegram">
+        <select name="service" aria-label="Что нужно" class="placeholder">
+          <option value="">Что нужно — выберите услугу</option>
+          <option value="Сайт или магазин">Сайт или магазин</option>
+          <option value="Внедрение CRM">Внедрение CRM</option>
+          <option value="Чат-боты и Telegram Mini App">Чат-боты и Telegram Mini App</option>
+          <option value="Технический аудит">Технический аудит</option>
+          <option value="Несколько услуг">Несколько услуг</option>
+          <option value="Пока не знаю">Пока не знаю, нужен совет</option>
+        </select>
         <textarea name="task" placeholder="Расскажите о задаче" aria-label="Расскажите о задаче"></textarea>
         <input type="text" name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <label class="f-consent"><input type="checkbox" name="consent"><span>Согласен(на) на обработку персональных данных в соответствии с <a href="legal/privacy.html" target="_blank">Политикой</a> и <a href="legal/consent.html" target="_blank">Согласием</a></span></label>
@@ -852,12 +865,12 @@ drawer.addEventListener('click',e=>{
       return;
     }
     const sub=box('subscribe');
+    const svc=val('service');
     const lead={
-      id:'L'+Math.random().toString(36).slice(2,7).toUpperCase(),
       name:val('name')||'Без имени',
       contact:val('contact'),
-      service:'Другое',price:0,status:'new',src:'Сайт',
-      created:Date.now(),note:val('task'),
+      service:svc,status:'new',src:'Сайт',
+      note:val('task'),
       consentAt:Date.now(),subscribed:!!(sub&&sub.checked)
     };
     if(LEAD_WEBHOOK){
@@ -866,7 +879,7 @@ drawer.addEventListener('click',e=>{
           headers:{'Content-Type':'application/json'},
           body:JSON.stringify({
             name:lead.name, contact:lead.contact, message:lead.note,
-            service:lead.service, subscribed:lead.subscribed,
+            service:svc||'Другое', subscribed:lead.subscribed,
             consentAt:lead.consentAt, page:location.pathname,
             _hp:val('_hp')
           })}).catch(()=>{});
@@ -874,6 +887,8 @@ drawer.addEventListener('click',e=>{
     }
     if(window.moGoal)window.moGoal('lead');
     form.querySelectorAll('input,textarea').forEach(i=>{i.value='';i.checked=false;});
+    const sel=form.querySelector('select');
+    if(sel){sel.value='';sel.classList.add('placeholder');}
     const btn=form.querySelector('button');
     if(btn){
       const old=btn.innerHTML;
