@@ -811,6 +811,7 @@ cards.forEach(card=>{
     const key=card.dataset.svc;
     if(current===key){setOpen(null);return;}
     setOpen(key);
+    if(window.moGoal)window.moGoal('service_open');
     requestAnimationFrame(()=>requestAnimationFrame(scrollToCard));
   });
 });
@@ -873,6 +874,7 @@ drawer.addEventListener('click',e=>{
     }
     try{ localStorage.setItem(KEY,JSON.stringify(list)); }catch(err){}
     try{ if(window.alow&&alow.storage) alow.storage.set(KEY,JSON.stringify(list)); }catch(err){}
+    if(window.moGoal)window.moGoal('lead');
     form.querySelectorAll('input,textarea').forEach(i=>{i.value='';i.checked=false;});
     const btn=form.querySelector('button');
     if(btn){
@@ -882,6 +884,36 @@ drawer.addEventListener('click',e=>{
     }
   });
 })();
+</script>
+<script>
+/* ── Аналитика и цели ─────────────────────────────────────────
+   Номер счётчика Яндекс Метрики вставьте вместо 0 в строке ниже —
+   счётчик подключится сам, ничего больше менять не нужно.
+   Пока стоит 0, счётчик не загружается и сайт работает как обычно. */
+window.MO_YM_ID=0;
+
+window.moGoal=function(name){
+  if(window.MO_YM_ID&&typeof window.ym==='function'){
+    try{window.ym(window.MO_YM_ID,'reachGoal',name);}catch(e){}
+  }
+};
+
+(function(){
+  if(!window.MO_YM_ID)return;
+  (function(m,e,t,r,i,k,a){
+    m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a);
+  })(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');
+  window.ym(window.MO_YM_ID,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
+})();
+
+/* Цели: заявка, переход к форме, открытие услуги */
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href="#contact"]');
+  if(a&&window.moGoal)window.moGoal('cta_contact');
+});
 </script>
 </body>
 </html>
