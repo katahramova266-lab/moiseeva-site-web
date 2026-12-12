@@ -447,8 +447,7 @@ h2 .soft{color:var(--soft)}
 .foot-links{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;margin-left:auto}
 .foot-links a{color:rgba(232,205,211,.72);text-decoration:none;transition:color .2s}
 .foot-links a:hover{color:#E9A9B8}
-.admin-key{color:rgba(232,205,211,.28);text-decoration:none;font-size:18px;line-height:1;padding:0 4px;margin-left:auto;transition:color .2s}
-.admin-key:hover{color:#E9A9B8}
+
 @media(max-width:900px){.contact-wrap,.contact-grid{grid-template-columns:1fr;gap:40px}.cl-grid{grid-template-columns:repeat(2,1fr);gap:12px;margin-top:32px}.cl-img{border-radius:18px}
 .cl:last-child{grid-column:span 2}.cl:last-child .cl-img{aspect-ratio:16/10}
 .cl-body{margin-top:10px;padding-top:10px;gap:8px}.cl h4{font-size:14px}.cl-num{font-size:12px}.price-tbl th:nth-child(2),.price-tbl td:nth-child(2){display:none}.contact-steps{flex-wrap:wrap;gap:16px}.contact-steps li{flex:1 1 100%;flex-direction:row;align-items:baseline;gap:12px}.contact-steps span{font-size:16px}.site-footer .in{flex-direction:column;align-items:flex-start;gap:8px}}
@@ -738,6 +737,7 @@ h2 .soft{color:var(--soft)}
         <input type="text" name="name" placeholder="Ваше имя" aria-label="Ваше имя">
         <input type="text" name="contact" placeholder="Телефон или Telegram" aria-label="Телефон или Telegram">
         <textarea name="task" placeholder="Расскажите о задаче" aria-label="Расскажите о задаче"></textarea>
+        <input type="text" name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <label class="f-consent"><input type="checkbox" name="consent"><span>Согласен(на) на обработку персональных данных в соответствии с <a href="legal/privacy.html" target="_blank">Политикой</a> и <a href="legal/consent.html" target="_blank">Согласием</a></span></label>
         <label class="f-consent"><input type="checkbox" name="subscribe"><span>Хочу получать полезные материалы и предложения — по желанию</span></label>
         <button type="submit" class="btn">Отправить <i>↗</i></button>
@@ -759,7 +759,6 @@ h2 .soft{color:var(--soft)}
       <a href="legal/terms.html">Пользовательское соглашение</a>
       <a href="legal/refund.html">Оплата и возврат</a>
     </nav>
-    <a class="admin-key" href="admin/index.html" title="Админка" aria-label="Админка">·</a>
   </div>
 </footer>
 
@@ -828,10 +827,8 @@ drawer.addEventListener('click',e=>{
 </script>
 <script>
 (function(){
-  const KEY='moiseeva_crm_v1';
-  // Адрес вебхука n8n: заявка уходит POST-запросом и оттуда — в Telegram.
-  // Пока пусто, заявка сохраняется только в браузере (демо-режим).
-  const LEAD_WEBHOOK='';
+  // Заявка уходит на сервер админки. В браузере посетителя ничего не хранится.
+  const LEAD_WEBHOOK='https://admin.moiseevaai.ru/api.php';
   const form=document.querySelector('.contact-form');
   if(!form)return;
   form.addEventListener('submit',function(e){
@@ -863,18 +860,18 @@ drawer.addEventListener('click',e=>{
       created:Date.now(),note:val('task'),
       consentAt:Date.now(),subscribed:!!(sub&&sub.checked)
     };
-    let list=[];
-    try{ const v=localStorage.getItem(KEY); list=v?JSON.parse(v):[]; }catch(err){}
-    if(!Array.isArray(list))list=[];
-    list.unshift(lead);
     if(LEAD_WEBHOOK){
       try{
-        fetch(LEAD_WEBHOOK,{method:'POST',mode:'no-cors',
-          headers:{'Content-Type':'application/json'},body:JSON.stringify(lead)}).catch(()=>{});
+        fetch(LEAD_WEBHOOK,{method:'POST',mode:'cors',cache:'no-store',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({
+            name:lead.name, contact:lead.contact, message:lead.note,
+            service:lead.service, subscribed:lead.subscribed,
+            consentAt:lead.consentAt, page:location.pathname,
+            _hp:val('_hp')
+          })}).catch(()=>{});
       }catch(err){}
     }
-    try{ localStorage.setItem(KEY,JSON.stringify(list)); }catch(err){}
-    try{ if(window.alow&&alow.storage) alow.storage.set(KEY,JSON.stringify(list)); }catch(err){}
     if(window.moGoal)window.moGoal('lead');
     form.querySelectorAll('input,textarea').forEach(i=>{i.value='';i.checked=false;});
     const btn=form.querySelector('button');
