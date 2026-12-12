@@ -6,7 +6,7 @@
 <title>Страница не найдена — MOISEEVA</title>
 <meta name='robots' content='noindex'>
 <meta name='theme-color' content='#390A17'>
-<link rel='icon' href='/img/favicon.svg' type='image/svg+xml'>
+<link rel='icon' href='img/favicon.svg' type='image/svg+xml'>
 <style>
 @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:swap;src:url('/fonts/cormorant-garamond-500-i_cyr.woff2') format('woff2'),url('fonts/cormorant-garamond-500-i_cyr.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
 @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:swap;src:url('/fonts/cormorant-garamond-500-i_lat.woff2') format('woff2'),url('fonts/cormorant-garamond-500-i_lat.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
@@ -18,67 +18,147 @@
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/jetbrains-mono-400_lat.woff2') format('woff2'),url('fonts/jetbrains-mono-400_lat.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Manrope';font-style:normal;font-weight:400 600;font-display:swap;src:url('/fonts/manrope-400_cyr.woff2') format('woff2'),url('fonts/manrope-400_cyr.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
 @font-face{font-family:'Manrope';font-style:normal;font-weight:400 600;font-display:swap;src:url('/fonts/manrope-400_lat.woff2') format('woff2'),url('fonts/manrope-400_lat.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+
 :root{--wine:#780D2B;--ox:#390A17;--white:#FAF9F7;--silver:#C4C7CC;--gold:#B69A68;--rose:#E8CDD3;--pink:#E7AEBB;
-  --serif:'Cormorant Garamond','Cormorant',Georgia,serif;--sans:'Manrope',Arial,sans-serif;--mono:'JetBrains Mono',monospace;
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',Arial,sans-serif;--mono:'JetBrains Mono',monospace;
   --ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow-x:hidden;
-  background:#390A17 linear-gradient(160deg,#390A17 0%,#4F0C1F 55%,#780D2B 100%);
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow-x:hidden;position:relative;
+  background:#390A17 linear-gradient(158deg,#2E0712 0%,#4F0C1F 48%,#780D2B 100%);
   color:var(--white);font:400 18px/1.5 var(--sans)}
 a{color:inherit}
-a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:4px}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:5px;border-radius:3px}
 
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:28px clamp(20px,5vw,72px)}
+/* мягкий свет, следующий за курсором */
+.spot{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0;transition:opacity .6s ease;
+  background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(231,174,187,.11),transparent 72%)}
+.spot.on{opacity:1}
+
+.top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:28px clamp(20px,5vw,72px)}
 .brand{font:600 16px/1 var(--sans);letter-spacing:.12em;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .brand span{color:var(--gold)}
 .top p{font:400 14px/1.4 var(--mono);color:var(--silver)}
 
-main{flex:1;width:100%;max-width:1440px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
-  gap:clamp(40px,6vw,96px);align-items:center;padding:clamp(8px,2vw,32px) clamp(20px,5vw,72px) clamp(48px,6vw,88px)}
+main{position:relative;z-index:1;flex:1;width:100%;max-width:1440px;margin:0 auto;display:grid;
+  grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(40px,6vw,96px);align-items:center;
+  padding:clamp(8px,2vw,32px) clamp(20px,5vw,72px) clamp(48px,6vw,88px)}
 
-.rubric{display:flex;align-items:center;gap:16px;font:400 14px/1 var(--mono);color:var(--gold)}
-.rubric::after{content:'';width:96px;height:1px;background:var(--gold)}
-.num{font:500 clamp(150px,22vw,320px)/1 var(--serif);letter-spacing:-.04em;margin:8px 0 clamp(20px,2.5vw,36px)}
-.num em{font-style:italic;color:transparent;-webkit-text-stroke:1.5px var(--gold)}
-h1{font:500 clamp(34px,4.2vw,56px)/1.06 var(--serif);letter-spacing:-.01em;max-width:17ch}
-h1 i{color:var(--pink)}
-.lead{margin-top:20px;max-width:46ch;color:var(--rose)}
-.actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 32px;margin-top:36px}
-.btn{display:inline-flex;align-items:center;gap:14px;min-height:56px;padding:6px 6px 6px 26px;border-radius:999px;
-  background:var(--white);color:var(--ox);font:600 16px/1 var(--sans);text-decoration:none;transition:transform .3s var(--ease)}
-.btn i{width:44px;height:44px;border-radius:50%;background:var(--wine);color:var(--white);display:grid;place-items:center;
-  font-style:normal;font-size:18px;transition:transform .3s var(--ease)}.btn:hover{transform:translateY(-2px)}
+/* ── появление по очереди ── */
+.rise{opacity:0;transform:translateY(18px);animation:rise .7s var(--ease) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+
+.rubric{display:flex;align-items:center;gap:16px;font:400 14px/1 var(--mono);color:var(--gold);
+  animation-delay:.05s}
+.rubric i{display:block;width:96px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;
+  animation:draw .7s var(--ease) .25s forwards}
+@keyframes draw{to{transform:scaleX(1)}}
+
+/* ── номер: проявление из-под маски и скан-линия ── */
+.numwrap{position:relative;display:inline-block;margin:10px 0 clamp(18px,2.4vw,32px);overflow:hidden;
+  clip-path:inset(0 0 100% 0);animation:unmask 1s var(--ease) .15s forwards}
+@keyframes unmask{to{clip-path:inset(0 0 0 0)}}
+.num{font:500 clamp(148px,21vw,318px)/1 var(--serif);letter-spacing:-.045em;white-space:nowrap;will-change:transform}
+.zero{position:relative;display:inline-block;font-style:italic;color:transparent;-webkit-text-stroke:1.5px var(--gold)}
+.zero::before{content:'';position:absolute;left:0;right:0;top:26%;height:1px;opacity:0;
+  background:linear-gradient(90deg,transparent,var(--gold) 22%,var(--gold) 78%,transparent);
+  box-shadow:0 0 18px 4px rgba(182,154,104,.45);
+  -webkit-mask-image:radial-gradient(closest-side,#000 42%,transparent 100%);
+  mask-image:radial-gradient(closest-side,#000 42%,transparent 100%);
+  animation:scanv 4.2s cubic-bezier(.45,0,.55,1) 1.2s infinite}
+@keyframes scanv{0%{top:26%;opacity:0}14%{opacity:1}50%{top:74%;opacity:1}62%{opacity:0}
+  63%{top:26%;opacity:0}100%{top:26%;opacity:0}}
+
+h1{font:500 clamp(32px,4vw,54px)/1.06 var(--serif);letter-spacing:-.01em;max-width:17ch;animation-delay:.45s}
+h1 i{color:var(--pink);font-style:italic;position:relative}
+h1 i::after{content:'';position:absolute;left:0;right:0;bottom:-.06em;height:1px;background:var(--gold);
+  transform:scaleX(0);transform-origin:left;animation:draw .8s var(--ease) 1.15s forwards}
+.lead{margin-top:20px;max-width:46ch;color:var(--rose);animation-delay:.57s}
+
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 32px;margin-top:34px;animation-delay:.68s}
+.btn{position:relative;display:inline-flex;align-items:center;gap:14px;min-height:56px;padding:6px 6px 6px 26px;
+  border-radius:999px;background:var(--white);color:var(--ox);font:600 16px/1 var(--sans);text-decoration:none;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease);overflow:hidden}
+.btn i{width:44px;height:44px;border-radius:50%;background:var(--wine);color:var(--white);display:grid;
+  place-items:center;font-style:normal;font-size:18px;transition:transform .35s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px -18px rgba(0,0,0,.7)}
 .btn:hover i{transform:rotate(-45deg)}
-.link{min-height:44px;display:inline-flex;align-items:center;font-weight:500;text-underline-offset:6px;text-decoration-color:var(--gold)}
+.link{min-height:44px;display:inline-flex;align-items:center;font-weight:500;
+  text-underline-offset:6px;text-decoration-color:var(--gold);transition:color .25s ease}
 .link:hover{color:var(--pink)}
 
-.route{list-style:none;padding-left:40px;display:flex;flex-direction:column;gap:36px}
-.node{position:relative;opacity:0;transform:translateY(16px);animation:in .6s var(--ease) forwards}
-.node:nth-child(2){animation-delay:.18s}
-.node:nth-child(3){animation-delay:.36s}
-.node:nth-child(4){animation-delay:.54s}
-.node::before{content:'';position:absolute;left:-40px;top:9px;width:12px;height:12px;background:var(--silver)}
-.node:not(:last-child)::after{content:'';position:absolute;left:-34px;top:27px;bottom:-40px;width:1px;background:rgba(196,199,204,.45)}
-.node.gap::after{background:repeating-linear-gradient(to bottom,var(--gold) 0 6px,transparent 6px 12px)}
-.node.miss::before{background:transparent;border:1px dashed var(--gold);width:14px;height:14px;left:-41px;top:8px}
-.n-t{font:500 30px/1.1 var(--serif)}
+/* ── маршрут, который не доходит ── */
+.route{position:relative}
+.route ol{position:relative;list-style:none;padding-left:44px;display:flex;flex-direction:column;gap:38px}
+.route ol::after{content:'';position:absolute;left:-41px;top:4px;width:6px;height:6px;border-radius:50%;
+  background:var(--gold);box-shadow:0 0 12px 3px rgba(182,154,104,.55);opacity:0;
+  animation:travel 8s linear 3.4s infinite}
+@keyframes travel{0%{top:4px;opacity:0}4%{opacity:1}86%{opacity:1;top:calc(100% - 10px)}
+  92%{opacity:0;top:calc(100% - 10px)}100%{opacity:0;top:4px}}
+.node{position:relative;opacity:0;transform:translateY(8px);animation:rise .55s var(--ease) forwards}
+.node::before{content:'';position:absolute;left:-44px;top:9px;width:12px;height:12px;background:var(--silver);
+  transition:background .4s ease,transform .4s ease}
+.node:not(:last-child)::after{content:'';position:absolute;left:-38px;top:27px;bottom:-44px;width:1px;
+  background:linear-gradient(to bottom,rgba(196,199,204,.55),rgba(196,199,204,.18));
+  transform:scaleY(0);transform-origin:top;animation:grow .55s var(--ease) forwards}
+@keyframes grow{to{transform:scaleY(1)}}
+.node.gap::after{background:repeating-linear-gradient(to bottom,var(--gold) 0 5px,transparent 5px 11px);
+  opacity:.85}
+.n-t{font:500 30px/1.1 var(--serif);transition:color .4s ease}
 .n-d{margin-top:6px;font:400 14px/1.4 var(--mono);color:var(--silver);overflow-wrap:anywhere}
+.caret{display:inline-block;width:.55em;height:1em;vertical-align:-.15em;margin-left:1px;
+  background:rgba(232,205,211,.85);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.node.gap .n-d{position:relative;display:inline-block;max-width:100%}
+.strike{position:absolute;left:0;top:50%;height:1px;width:100%;background:var(--gold);
+  transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease)}
+.node.gap.dead .strike{transform:scaleX(1)}
+.node.gap.dead .n-d{color:rgba(196,199,204,.6);transition:color .5s ease}
+
+.node.miss{animation-delay:1.5s}
+.node.miss::before{background:transparent;border:1px dashed var(--gold);width:14px;height:14px;left:-45px;top:8px}
+.node.miss::after{content:'';position:absolute;left:-52px;top:1px;width:28px;height:28px;border-radius:50%;
+  border:1px solid rgba(182,154,104,.5);opacity:0;animation:ping 1.5s ease-out 2.1s 3}
+@keyframes ping{0%{opacity:.75;transform:scale(.55)}100%{opacity:0;transform:scale(1.6)}}
 .miss .n-t{color:var(--pink);font-style:italic}
 .miss .n-d{color:var(--gold)}
-@keyframes in{to{opacity:1;transform:none}}
 
-.foot{padding:0 clamp(20px,5vw,72px) 28px;font:400 14px/1.4 var(--mono);color:var(--silver)}
+.moral{margin-top:30px;padding-left:44px;font:400 14px/1.5 var(--mono);color:var(--gold);
+  opacity:0;animation:rise .7s var(--ease) 2.6s forwards}
+.moral b{font-weight:400;color:var(--silver)}
+
+.foot{position:relative;z-index:1;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  padding:0 clamp(20px,5vw,72px) 28px;font:400 14px/1.4 var(--mono);color:var(--silver)}
+.foot a{color:var(--silver);text-decoration:none;border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
+.foot a:hover{color:var(--pink);border-color:var(--gold)}
+
+/* задержки маршрута */
+.node:nth-child(1){animation-delay:.75s}
+.node:nth-child(1)::after{animation-delay:.95s}
+.node:nth-child(2){animation-delay:1.15s}
+.node:nth-child(2)::after{animation-delay:1.35s}
+.node:nth-child(3){animation-delay:1.55s}
+.node:nth-child(3)::after{animation-delay:1.75s}
 
 @media(max-width:900px){
-  main{grid-template-columns:1fr;align-items:start}
-  .route{gap:28px}
-  .node:not(:last-child)::after{bottom:-32px}
+  main{grid-template-columns:1fr;align-items:start;gap:44px}
+  .route ol{gap:30px}
+  .node:not(:last-child)::after{bottom:-36px}
+  .n-t{font-size:26px}
 }
-@media(max-width:480px){.top p{display:none}.n-t{font-size:26px}}
-@media(prefers-reduced-motion:reduce){.node{animation:none;opacity:1;transform:none}.btn,.btn i{transition:none}}
+@media(max-width:480px){.top p{display:none}.moral{padding-left:44px}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}
+  .numwrap{clip-path:none}.scanband{display:none}.caret{display:none}
+  .strike{transform:scaleX(1)}
+}
 </style>
 </head>
 <body>
+<div class='spot' aria-hidden='true'></div>
+
 <header class='top'>
   <a class='brand' href='/'>MOISEEVA<span>.</span></a>
   <p>Intelligence &amp; Automation</p>
@@ -86,34 +166,93 @@ h1 i{color:var(--pink)}
 
 <main>
   <section>
-    <p class='rubric'>Ошибка 404</p>
-    <p class='num' aria-hidden='true'>4<em>0</em>4</p>
-    <h1>Такой страницы нет&nbsp;— <i>маршрут</i> оборвался на&nbsp;адресе</h1>
-    <p class='lead'>Возможно, ссылка устарела или в&nbsp;адресе опечатка. Всё, что есть на&nbsp;сайте, — на&nbsp;главной: услуги, цены и&nbsp;форма заявки.</p>
-    <div class='actions'>
+    <p class='rubric rise'>Ошибка 404 <i aria-hidden='true'></i></p>
+
+    <div class='numwrap'>
+      <p class='num' aria-hidden='true'>4<span class='zero'>0</span>4</p>
+    </div>
+
+    <h1 class='rise'>Такой страницы нет&nbsp;— <i>маршрут</i> оборвался на&nbsp;адресе</h1>
+    <p class='lead rise'>Возможно, ссылка устарела или в&nbsp;адресе опечатка. Всё, что есть на&nbsp;сайте, — на&nbsp;главной: услуги, цены и&nbsp;форма заявки.</p>
+
+    <div class='actions rise'>
       <a class='btn' href='/'>На главную <i>↗</i></a>
       <a class='link' href='/#contact'>Оставить заявку</a>
     </div>
   </section>
 
-  <ol class='route' aria-label='Маршрут запроса'>
-    <li class='node'><p class='n-t'>Переход по ссылке</p><p class='n-d'>запрос отправлен</p></li>
-    <li class='node'><p class='n-t'>moiseevaai.ru</p><p class='n-d'>сайт на связи</p></li>
-    <li class='node gap'><p class='n-t'>Адрес</p><p class='n-d' id='path'>/…</p></li>
-    <li class='node miss'><p class='n-t'>Страница</p><p class='n-d'>404 — не найдена</p></li>
-  </ol>
+  <div class='route'>
+    <ol aria-label='Маршрут запроса'>
+      <li class='node'><p class='n-t'>Переход по ссылке</p><p class='n-d'>запрос отправлен</p></li>
+      <li class='node'><p class='n-t'>moiseevaai.ru</p><p class='n-d'>сайт на связи</p></li>
+      <li class='node gap'><p class='n-t'>Адрес</p><p class='n-d'><span id='path'>/…</span><i class='strike' aria-hidden='true'></i></p></li>
+      <li class='node miss'><p class='n-t'>Страница</p><p class='n-d'>404 — не найдена</p></li>
+    </ol>
+    <p class='moral'>Заявки не теряются — <b>теряются адреса.</b></p>
+  </div>
 </main>
 
-<footer class='foot'>MOISEEVA — Intelligence &amp; Automation</footer>
+<footer class='foot'>
+  <span>MOISEEVA — Intelligence &amp; Automation</span>
+  <a href='/' id='back' hidden>← вернуться назад</a>
+</footer>
 
 <script>
 (function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* путь, который набран на клавиатуре и затем перечёркнут */
   var el=document.getElementById('path');
-  if(!el)return;
+  var gap=el?el.closest('.node'):null;
   var p=location.pathname||'/';
   try{p=decodeURIComponent(p);}catch(e){}
-  if(p.length>48)p=p.slice(0,47)+'…';
-  el.textContent=p;
+  if(p.length>44)p=p.slice(0,43)+'…';
+  if(el&&gap){
+    if(reduce){el.textContent=p;gap.classList.add('dead');}
+    else{
+      el.textContent=p.slice(0,1);
+      var caret=document.createElement('span');caret.className='caret';
+      el.parentNode.insertBefore(caret,el.nextSibling);
+      var i=1;
+      setTimeout(function(){
+        var t=setInterval(function(){
+          i++;
+          el.textContent=p.slice(0,i);
+          if(i>=p.length){
+            clearInterval(t);
+            setTimeout(function(){caret.remove();gap.classList.add('dead');},420);
+          }
+        },34);
+      },1450);
+    }
+  }
+
+  /* свет за курсором */
+  var spot=document.querySelector('.spot');
+  if(spot&&!reduce&&window.matchMedia('(pointer:fine)').matches){
+    var raf=0,node=null;
+    document.addEventListener('pointermove',function(e){
+      if(!node){node=document.querySelector('.num');spot.classList.add('on');}
+      if(raf)return;
+      raf=requestAnimationFrame(function(){
+        raf=0;
+        spot.style.setProperty('--mx',e.clientX+'px');
+        spot.style.setProperty('--my',e.clientY+'px');
+        if(node){
+          var dx=(e.clientX/window.innerWidth-.5)*10;
+          var dy=(e.clientY/window.innerHeight-.5)*6;
+          node.style.transform='translate('+(-dx).toFixed(2)+'px,'+(-dy).toFixed(2)+'px)';
+        }
+      });
+    },{passive:true});
+  }
+
+  /* кнопка «назад», если человек пришёл изнутри сайта */
+  var back=document.getElementById('back');
+  if(back&&history.length>1&&document.referrer.indexOf(location.host)>=0){
+    back.hidden=false;
+    back.addEventListener('click',function(e){e.preventDefault();history.back();});
+  }
 })();
 </script>
 </body>
